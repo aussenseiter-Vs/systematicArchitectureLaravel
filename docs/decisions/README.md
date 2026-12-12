@@ -15,15 +15,19 @@ Simpan satu keputusan per file bernama `NNN-judul-singkat.md` (contoh: `001-bata
 **Tanggal:** YYYY-MM-DD
 
 ## Konteks
+
 Masalah, batasan, dan opsi yang dipertimbangkan.
 
 ## Keputusan
+
 Pilihan yang diambil dan batas berlakunya.
 
 ## Konsekuensi
+
 Dampak positif, trade-off, migrasi, serta cara memverifikasinya.
 
 ## Rujukan
+
 Path kode, dokumen, dan ADR terkait.
 ```
 

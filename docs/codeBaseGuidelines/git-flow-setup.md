@@ -36,7 +36,7 @@ Buat **repository branch ruleset** melalui GitHub → repository → **Settings 
 1. Namai ruleset `Owner-only main and develop` dan aktifkan enforcement.
 2. Targetkan hanya `main` dan `develop` (bukan seluruh branch tiket).
 3. Batasi **updates** dan **deletions**; cegah **force push**.
-4. Tambahkan **pemilik akun yang sebenarnya** sebagai satu-satunya *bypass actor* dengan mode **Always**. Untuk repository ini: `aussenseiter-Vs`. Periksa identitas dengan `gh api user --jq '{login,id}'`; jangan menebak ID.
+4. Tambahkan **pemilik akun yang sebenarnya** sebagai satu-satunya _bypass actor_ dengan mode **Always**. Untuk repository ini: `aussenseiter-Vs`. Periksa identitas dengan `gh api user --jq '{login,id}'`; jangan menebak ID.
 5. Simpan, lalu verifikasi lewat Settings atau `gh api repos/OWNER/REPO/rulesets`.
 
 Ruleset ini membatasi siapa yang dapat mengubah target branch, termasuk melalui merge PR: hanya akun pemilik yang dapat melakukannya. Karena pemilik dapat bypass, **PR, review, dan CI tidak dipaksakan** oleh konfigurasi ini. Tim tetap wajib menggunakan PR; pemilik menggabungkan tiket ke `develop` dan rilis dari `develop` ke `main`. Jangan mengklaim ada pemeriksaan CI wajib sebelum benar-benar mengonfigurasikannya.

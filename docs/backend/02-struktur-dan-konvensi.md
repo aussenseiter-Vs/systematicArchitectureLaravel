@@ -1,14 +1,14 @@
 # Struktur dan konvensi backend
 
-| Lokasi | Peran saat ini |
-| --- | --- |
-| `routes/web.php` | Route halaman web |
-| `app/Http/Controllers/` | Lokasi controller HTTP |
-| `app/Http/Middleware/` | Middleware, termasuk props Inertia |
-| `app/Models/` | Model Eloquent |
-| `app/Providers/` | Konfigurasi layanan aplikasi |
-| `database/` | Migrasi, factory, dan seeder |
-| `tests/Feature/`, `tests/Unit/` | Test Pest |
+| Lokasi                          | Peran saat ini                     |
+| ------------------------------- | ---------------------------------- |
+| `routes/web.php`                | Route halaman web                  |
+| `app/Http/Controllers/`         | Lokasi controller HTTP             |
+| `app/Http/Middleware/`          | Middleware, termasuk props Inertia |
+| `app/Models/`                   | Model Eloquent                     |
+| `app/Providers/`                | Konfigurasi layanan aplikasi       |
+| `database/`                     | Migrasi, factory, dan seeder       |
+| `tests/Feature/`, `tests/Unit/` | Test Pest                          |
 
 Ikuti struktur Laravel yang ada sebelum menambah lapisan baru. Tempatkan validasi dan otorisasi pada batas server; hindari controller yang mencampur terlalu banyak tanggung jawab. Gunakan factory untuk data test dan periksa perubahan perilaku dengan test yang relevan.
 

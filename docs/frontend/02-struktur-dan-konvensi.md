@@ -1,13 +1,13 @@
 # Struktur dan konvensi frontend
 
-| Lokasi | Peran |
-| --- | --- |
-| `resources/js/app.tsx` | Titik masuk Inertia React |
-| `resources/js/pages/` | Halaman Inertia |
-| `resources/js/lib/` | Utilitas klien bersama |
-| `resources/js/types/` | Tipe TypeScript |
-| `resources/js/actions/`, `resources/js/routes/`, `resources/js/wayfinder/` | Hasil generasi Wayfinder |
-| `resources/css/app.css` | Entry stylesheet |
+| Lokasi                                                                     | Peran                     |
+| -------------------------------------------------------------------------- | ------------------------- |
+| `resources/js/app.tsx`                                                     | Titik masuk Inertia React |
+| `resources/js/pages/`                                                      | Halaman Inertia           |
+| `resources/js/lib/`                                                        | Utilitas klien bersama    |
+| `resources/js/types/`                                                      | Tipe TypeScript           |
+| `resources/js/actions/`, `resources/js/routes/`, `resources/js/wayfinder/` | Hasil generasi Wayfinder  |
+| `resources/css/app.css`                                                    | Entry stylesheet          |
 
 Ikuti gaya berkas yang sudah ada sebelum menambah konvensi baru. Simpan kode yang hanya diperlukan satu halaman dekat halaman tersebut; pindahkan ke kode bersama ketika ada kebutuhan nyata. Pertahankan markup semantik, aksesibilitas, responsivitas, dan penanganan state error/loading yang sesuai.
 

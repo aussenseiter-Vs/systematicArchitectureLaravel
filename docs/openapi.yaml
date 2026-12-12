@@ -1,9 +1,9 @@
 openapi: 3.0.3
 info:
-  title: Systematic Architecture Laravel API
-  version: 0.1.0
-  description: |
-    Kontrak endpoint API aplikasi yang sudah diimplementasikan. Saat ini belum ada
-    endpoint API aplikasi; route web Inertia tidak dicantumkan sebagai operasi API.
-    Tambahkan paths, components, dan security sesuai implementasi ketika API dibuat.
+    title: Systematic Architecture Laravel API
+    version: 0.1.0
+    description: |
+        Kontrak endpoint API aplikasi yang sudah diimplementasikan. Saat ini belum ada
+        endpoint API aplikasi; route web Inertia tidak dicantumkan sebagai operasi API.
+        Tambahkan paths, components, dan security sesuai implementasi ketika API dibuat.
 paths: {}

@@ -13,7 +13,7 @@ Dokumen ini mengatur kebiasaan kerja bersama; standar kualitas kode ada di [code
 - Gunakan nama route Laravel dan fungsi Wayfinder saat menghubungkan frontend ke backend; hindari URL aplikasi hardcoded.
 - Dokumentasikan endpoint API yang **sudah diimplementasikan** di [`docs/openapi.yaml`](../openapi.yaml); halaman Inertia biasa bukan endpoint API dalam spesifikasi ini.
 - Bedakan fakta implementasi, usulan, dan keputusan. Catat keputusan yang berdampak pada kedua sisi di [docs/decisions](../decisions/README.md); keputusan lokal masuk folder `decisions/` masing-masing.
-- Saat mengganti keputusan, pertahankan catatan lama dengan status *Digantikan* dan tautkan keputusan baru.
+- Saat mengganti keputusan, pertahankan catatan lama dengan status _Digantikan_ dan tautkan keputusan baru.
 
 ## Perubahan dan verifikasi
 

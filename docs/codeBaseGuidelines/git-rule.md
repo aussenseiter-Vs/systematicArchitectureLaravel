@@ -20,7 +20,7 @@ git switch -c docs/aturan-git
 ## Commit dan push
 
 - Satu commit memuat satu perubahan yang utuh. Format pesan: `jenis(bagian): ringkasan singkat`, misalnya `docs(git): jelaskan alur pull request`, `feat(auth): tambah login`, `fix(routes): perbaiki redirect`, `test(auth): uji akses tamu`, atau `chore(ci): perbarui workflow`.
-- Sebelum commit, tinjau `git status`, `git diff`, dan file yang akan di-*stage*. Tambahkan path secara spesifik; jangan sertakan `.env`, rahasia, file build, atau perubahan yang tidak terkait.
+- Sebelum commit, tinjau `git status`, `git diff`, dan file yang akan di-_stage_. Tambahkan path secara spesifik; jangan sertakan `.env`, rahasia, file build, atau perubahan yang tidak terkait.
 - Push branch dan buka PR kecil ke `develop`. Jelaskan tujuan, perubahan, cara verifikasi, dan tautan tiket di deskripsi PR. Gunakan `Closes #<nomor>` hanya jika memang ingin menutup issue GitHub tersebut saat PR digabungkan.
 - Jika ada review, perbaiki di branch dan PR yang sama. Pastikan pemeriksaan yang relevan lulus; jika gagal, periksa penyebabnya sebelum meminta merge. Sertakan perubahan lockfile saat mengubah dependensi.
 - Pemilik repository menggabungkan PR tiket ke `develop` setelah pekerjaan selesai, review beres, dan pemeriksaan yang tersedia lulus. Hanya pemilik yang menggabungkan PR rilis dari `develop` ke `main`. Setelah merge, perbarui `develop` lokal lalu hapus branch pekerjaan yang sudah tidak dipakai.
