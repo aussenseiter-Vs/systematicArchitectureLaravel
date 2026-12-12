@@ -1,0 +1,16 @@
+# Arsitektur frontend
+
+## Kondisi saat ini
+
+`resources/js/app.tsx` menginisialisasi aplikasi Inertia. Halaman contoh ada di `resources/js/pages/welcome.tsx` dan ditampilkan oleh route `home` pada `routes/web.php`. Middleware `app/Http/Middleware/HandleInertiaRequests.php` membagikan nama aplikasi dan pengguna yang terautentikasi sebagai props bersama.
+
+`vite.config.ts` menggabungkan plugin Inertia, React, Tailwind CSS, dan Wayfinder. `resources/js/actions`, `resources/js/routes`, dan `resources/js/wayfinder` berisi keluaran Wayfinder; jangan memperlakukan berkas hasil generasi sebagai sumber kebenaran route.
+
+## Batas tanggung jawab
+
+- Route, izin akses, validasi data, dan sumber data tetap menjadi tanggung jawab server.
+- Halaman React menyajikan props dan menangani interaksi pengguna. Jangan menggandakan aturan otorisasi sebagai pengamanan yang hanya hidup di klien.
+- Saat menambah navigasi atau form menuju backend, gunakan fungsi route/action Wayfinder, bukan URL hardcoded.
+- OpenAPI di [`docs/openapi.yaml`](../openapi.yaml) hanya mencatat operasi HTTP API yang benar-benar disediakan, bukan navigasi halaman Inertia biasa.
+
+Arsitektur fitur yang belum ada belum ditetapkan di sini. Catat keputusan baru yang hanya berlaku di frontend pada [decisions](./decisions/README.md).
