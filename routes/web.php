@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AttendanceMonitoringController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\GradePromotionController;
 use App\Http\Controllers\Admin\ScheduleController;
@@ -63,6 +64,8 @@ Route::middleware('super-admin')
     ->name('admin.')
     ->group(function (): void {
         Route::get('/dashboard', DashboardController::class)->name('dashboard');
+        Route::get('/attendance', [AttendanceMonitoringController::class, 'index'])->name('attendance.index');
+        Route::get('/attendance/recap', [AttendanceMonitoringController::class, 'recap'])->name('attendance.recap');
         Route::get('/grade-promotions', [GradePromotionController::class, 'index'])->name('grade-promotions.index');
         Route::get('/grade-promotions/template', [GradePromotionController::class, 'template'])->name('grade-promotions.template');
         Route::post('/grade-promotions/preview', [GradePromotionController::class, 'preview'])->name('grade-promotions.preview');
