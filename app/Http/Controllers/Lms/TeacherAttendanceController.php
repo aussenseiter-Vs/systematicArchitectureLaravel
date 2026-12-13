@@ -7,6 +7,7 @@ use App\Models\AttendanceRecord;
 use App\Models\AttendanceSession;
 use App\Models\Student;
 use App\Models\TeachingAssignment;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -55,7 +56,7 @@ class TeacherAttendanceController extends Controller
             'isToday' => $isToday,
             'session' => $session === null ? null : [
                 'isOpen' => $session->isOpen(),
-                'closesAt' => $session->closes_at instanceof \Carbon\CarbonImmutable
+                'closesAt' => $session->closes_at instanceof CarbonImmutable
                     ? $session->closes_at->toIso8601String()
                     : null,
                 'qrUrl' => $qrUrl,
