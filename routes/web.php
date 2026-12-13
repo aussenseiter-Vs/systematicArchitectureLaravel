@@ -7,6 +7,8 @@ use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\TeacherController;
 use App\Http\Controllers\Admin\UserAccessController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Lms\DashboardController as LmsDashboardController;
+use App\Http\Controllers\Lms\LoginController as LmsLoginController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
@@ -34,6 +36,17 @@ Route::inertia('/lms', 'modules/entry', [
         'description' => 'Portal pembelajaran untuk guru dan siswa.',
     ],
 ])->name('lms.entry');
+Route::get('/lms/login', [LmsLoginController::class, 'create'])->name('lms.login');
+Route::post('/lms/login', [LmsLoginController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('lms.login.store');
+Route::middleware('module.access:lms')
+    ->prefix('lms')
+    ->name('lms.')
+    ->group(function (): void {
+        Route::get('/dashboard', LmsDashboardController::class)->name('dashboard');
+        Route::post('/logout', [LmsLoginController::class, 'destroy'])->name('logout');
+    });
 
 foreach (['pkl', 'spmb', 'lms'] as $module) {
     Route::prefix($module)

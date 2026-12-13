@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import { home } from '@/routes';
+import lms from '@/routes/lms';
 
 type ModuleEntryProps = {
     module: {
@@ -32,10 +33,25 @@ export default function ModuleEntry({ module }: ModuleEntryProps) {
                     <p className="mt-4 leading-7 text-slate-600 dark:text-slate-400">
                         {module.description}
                     </p>
-                    <p className="mt-6 rounded-xl bg-slate-100 px-4 py-3 text-sm text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                        Layanan modul ini sedang dalam proses migrasi dan belum
-                        tersedia.
-                    </p>
+                    {module.code === 'lms' ? (
+                        <p className="mt-6 rounded-xl bg-slate-100 px-4 py-3 text-sm text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                            Masuk untuk membuka dashboard pembelajaran sesuai
+                            peran Anda.
+                        </p>
+                    ) : (
+                        <p className="mt-6 rounded-xl bg-slate-100 px-4 py-3 text-sm text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                            Layanan modul ini sedang dalam proses migrasi dan
+                            belum tersedia.
+                        </p>
+                    )}
+                    {module.code === 'lms' && (
+                        <Link
+                            className="mt-6 inline-flex rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white transition hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+                            href={lms.login.url()}
+                        >
+                            Masuk ke LMS
+                        </Link>
+                    )}
                     <Link
                         className="mt-8 inline-flex rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white transition hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
                         href={home()}
