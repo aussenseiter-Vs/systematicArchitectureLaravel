@@ -8,6 +8,8 @@ Halaman profil bersama berada di `resources/js/pages/profile/edit.tsx` dan mener
 
 Dashboard super admin ada di `resources/js/pages/admin/dashboard.tsx`. Halaman ini hanya dapat diakses melalui route `admin.dashboard` yang dilindungi middleware `super-admin`; data statistiknya berasal dari props server, bukan query dari klien.
 
+Pengelolaan siswa ada di `resources/js/pages/admin/students/index.tsx`. Halaman ini menggunakan props pagination Inertia, fungsi route Wayfinder untuk CRUD, reset sandi, unduh template, dan impor CSV; keadaan kosong ditampilkan saat belum ada siswa.
+
 `vite.config.ts` menggabungkan plugin Inertia, React, Tailwind CSS, dan Wayfinder. `resources/js/actions`, `resources/js/routes`, dan `resources/js/wayfinder` berisi keluaran Wayfinder; jangan memperlakukan berkas hasil generasi sebagai sumber kebenaran route.
 
 ## Batas tanggung jawab

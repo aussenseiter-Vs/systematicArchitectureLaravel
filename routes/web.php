@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -58,4 +59,8 @@ Route::middleware('super-admin')
     ->name('admin.')
     ->group(function (): void {
         Route::get('/dashboard', DashboardController::class)->name('dashboard');
+        Route::get('/students/template', [StudentController::class, 'template'])->name('students.template');
+        Route::post('/students/import', [StudentController::class, 'import'])->name('students.import');
+        Route::post('/students/{student}/reset-password', [StudentController::class, 'resetPassword'])->name('students.reset-password');
+        Route::resource('students', StudentController::class)->only(['index', 'store', 'update', 'destroy']);
     });
