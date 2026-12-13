@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\TeacherController;
 use App\Http\Controllers\Admin\UserAccessController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Spmb\Admin\ApplicantController as SpmbApplicantController;
 use App\Http\Controllers\Spmb\PublicApplicationController;
 use App\Http\Controllers\Spmb\PublicDashboardController;
 use Illuminate\Support\Facades\Route;
@@ -57,6 +58,25 @@ foreach (['pkl', 'spmb', 'lms'] as $module) {
                 ->name('profile.avatar.delete');
         });
 }
+
+Route::prefix('spmb/admin')
+    ->name('spmb.admin.')
+    ->middleware('module.access:spmb,admin')
+    ->group(function (): void {
+        Route::get('/applicants/export/excel', [SpmbApplicantController::class, 'exportExcel'])->name('applicants.export.excel');
+        Route::get('/applicants/export/pdf', [SpmbApplicantController::class, 'exportPdf'])->name('applicants.export.pdf');
+        Route::get('/applicants', [SpmbApplicantController::class, 'index'])->name('applicants.index');
+        Route::get('/applicants/create', [SpmbApplicantController::class, 'create'])->name('applicants.create');
+        Route::post('/applicants', [SpmbApplicantController::class, 'store'])->name('applicants.store');
+        Route::get('/applicants/{applicant}/edit', [SpmbApplicantController::class, 'edit'])->name('applicants.edit');
+        Route::get('/applicants/{applicant}', [SpmbApplicantController::class, 'show'])->name('applicants.show');
+        Route::put('/applicants/{applicant}', [SpmbApplicantController::class, 'update'])->name('applicants.update');
+        Route::delete('/applicants/{applicant}', [SpmbApplicantController::class, 'destroy'])->name('applicants.destroy');
+        Route::patch('/applicants/{applicant}/payment', [SpmbApplicantController::class, 'updatePayment'])->name('applicants.payment');
+        Route::patch('/applicants/{applicant}/paid', [SpmbApplicantController::class, 'markPaid'])->name('applicants.paid');
+        Route::patch('/applicants/{applicant}/unpaid', [SpmbApplicantController::class, 'unmarkPaid'])->name('applicants.unpaid');
+        Route::patch('/applicants/{applicant}/status', [SpmbApplicantController::class, 'updateStatus'])->name('applicants.status');
+    });
 
 Route::middleware('super-admin')
     ->prefix('admin')
