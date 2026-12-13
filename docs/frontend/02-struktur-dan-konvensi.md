@@ -11,4 +11,6 @@
 
 Ikuti gaya berkas yang sudah ada sebelum menambah konvensi baru. Simpan kode yang hanya diperlukan satu halaman dekat halaman tersebut; pindahkan ke kode bersama ketika ada kebutuhan nyata. Pertahankan markup semantik, aksesibilitas, responsivitas, dan penanganan state error/loading yang sesuai.
 
+Halaman rekap wali kelas berada di `resources/js/pages/lms/homeroom-attendance.tsx`; filter kelas/periode dan bulan menggunakan query GET, dengan empty state saat belum ada siswa atau presensi.
+
 Pemeriksaan: `npm run check`, `npm run types:check`, dan `npm run build` bila perubahan memengaruhi bundel. Jangan menyunting keluaran Wayfinder secara manual.

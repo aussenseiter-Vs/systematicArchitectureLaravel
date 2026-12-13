@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\ScheduleController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\TeacherController;
 use App\Http\Controllers\Admin\UserAccessController;
+use App\Http\Controllers\Lms\HomeroomAttendanceController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -57,6 +58,14 @@ foreach (['pkl', 'spmb', 'lms'] as $module) {
                 ->name('profile.avatar.delete');
         });
 }
+
+Route::middleware('module.access:lms,guru')
+    ->prefix('lms')
+    ->name('lms.')
+    ->group(function (): void {
+        Route::get('/wali-kelas/absensi', [HomeroomAttendanceController::class, 'index'])
+            ->name('wali-kelas.absensi');
+    });
 
 Route::middleware('super-admin')
     ->prefix('admin')
