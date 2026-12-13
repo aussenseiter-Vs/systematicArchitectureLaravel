@@ -2,6 +2,9 @@
 
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\GradePromotionController;
+use App\Http\Controllers\Admin\JurusanController;
+use App\Http\Controllers\Admin\KelasController;
+use App\Http\Controllers\Admin\MataPelajaranController;
 use App\Http\Controllers\Admin\ScheduleController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\TeacherController;
@@ -63,6 +66,11 @@ Route::middleware('super-admin')
     ->name('admin.')
     ->group(function (): void {
         Route::get('/dashboard', DashboardController::class)->name('dashboard');
+        Route::resource('jurusans', JurusanController::class)->only(['index', 'store', 'update', 'destroy']);
+        Route::resource('kelas', KelasController::class)->only(['index', 'store', 'update', 'destroy']);
+        Route::get('/mata-pelajaran/template', [MataPelajaranController::class, 'template'])->name('mata-pelajaran.template');
+        Route::post('/mata-pelajaran/import', [MataPelajaranController::class, 'import'])->name('mata-pelajaran.import');
+        Route::resource('mata-pelajaran', MataPelajaranController::class)->only(['index', 'store', 'update', 'destroy']);
         Route::get('/grade-promotions', [GradePromotionController::class, 'index'])->name('grade-promotions.index');
         Route::get('/grade-promotions/template', [GradePromotionController::class, 'template'])->name('grade-promotions.template');
         Route::post('/grade-promotions/preview', [GradePromotionController::class, 'preview'])->name('grade-promotions.preview');
