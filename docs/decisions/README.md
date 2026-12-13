@@ -5,6 +5,7 @@ Simpan satu keputusan per file bernama `NNN-judul-singkat.md` (contoh: `001-bata
 ## Indeks
 
 - [ADR-G001 — Laravel untuk backend dan React untuk frontend](./001-laravel-dan-react.md) — Diterima.
+- [ADR-G002 — Landing page dan pintu masuk modul](./002-landing-page-dan-pintu-masuk-modul.md) — Diterima.
 
 ## Format keputusan
 

@@ -1,6 +1,6 @@
 # Systematic Architecture Laravel
 
-Aplikasi Laravel 13 dengan Inertia 3, React 19, TypeScript, dan Tailwind CSS 4. Saat ini proyek masih berupa kerangka aplikasi dengan halaman awal; lihat [dokumentasi proyek](docs/README.md) untuk arsitektur, aturan kode, dan catatan keputusan.
+Aplikasi Laravel 13 dengan Inertia 3, React 19, TypeScript, dan Tailwind CSS 4. Portal awal menyediakan landing page serta pintu masuk placeholder ke modul PKL, SPMB, dan LMS; lihat [dokumentasi proyek](docs/README.md) untuk arsitektur, aturan kode, dan catatan keputusan.
 
 ## Prasyarat
 

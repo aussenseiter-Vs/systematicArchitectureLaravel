@@ -2,7 +2,7 @@
 
 ## Kondisi saat ini
 
-`resources/js/app.tsx` menginisialisasi aplikasi Inertia. Halaman contoh ada di `resources/js/pages/welcome.tsx` dan ditampilkan oleh route `home` pada `routes/web.php`. Middleware `app/Http/Middleware/HandleInertiaRequests.php` membagikan nama aplikasi dan pengguna yang terautentikasi sebagai props bersama.
+`resources/js/app.tsx` menginisialisasi aplikasi Inertia. Landing page ada di `resources/js/pages/welcome.tsx`; route `home` dan entry publik modul pada `routes/web.php` menampilkannya bersama halaman `resources/js/pages/modules/entry.tsx`. Middleware `app/Http/Middleware/HandleInertiaRequests.php` membagikan nama aplikasi dan pengguna yang terautentikasi sebagai props bersama.
 
 `vite.config.ts` menggabungkan plugin Inertia, React, Tailwind CSS, dan Wayfinder. `resources/js/actions`, `resources/js/routes`, dan `resources/js/wayfinder` berisi keluaran Wayfinder; jangan memperlakukan berkas hasil generasi sebagai sumber kebenaran route.
 
