@@ -1,6 +1,8 @@
 # Dokumentasi backend
 
-Backend menggunakan Laravel. Kode aplikasi mencakup route publik, profil dengan akses per modul, model `User`, middleware Inertia, dan fondasi identitas lintas modul. Belum ada modul API aplikasi dalam `routes/api.php`.
+Backend menggunakan Laravel. Kode aplikasi mencakup route publik, profil dengan akses per modul, model `User`, middleware Inertia, fondasi identitas lintas modul, pengelolaan jadwal, dan impor/ekspor CSV. Belum ada modul API aplikasi dalam `routes/api.php`.
+
+Jadwal admin menggunakan penugasan mengajar pada tahun ajaran dan semester terpilih. Pengaturan jam mengelola jam mulai, durasi JP, istirahat, dan jumlah JP harian; jadwal tersimpan tidak bergeser otomatis saat pengaturan berubah. Impor CSV memakai kolom `weekday`, `teacher_email`, `subject_name`, `class_name`, `period_start`, `period_count`, dan `room`; baris yang tidak valid atau berbenturan dilaporkan pada halaman hasil. Opsi ganti jadwal menghapus data periode terpilih hanya saat ada baris jadwal valid untuk diimpor.
 
 | Dokumen                                                      | Tujuan                                     |
 | ------------------------------------------------------------ | ------------------------------------------ |
