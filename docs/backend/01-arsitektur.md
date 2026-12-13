@@ -8,6 +8,8 @@ Route `admin.dashboard` menampilkan dashboard super admin melalui `Admin\Dashboa
 
 Route `spmb.entry` menampilkan dashboard publik penerimaan murid. Route `spmb.applications.*` menyediakan formulir pendaftaran tanpa autentikasi dan konfirmasi nomor pendaftaran. Pengajuan disimpan sebagai entitas terpisah di `spmb_applicants`; pencarian status hanya membagikan nomor, program pilihan, dan status, bukan data pribadi calon siswa.
 
+Route `spmb.login` dan `spmb.login.store` menyediakan autentikasi administrator melalui guard sesi SPMB dengan pembatasan percobaan login. Login hanya menerima akun aktif ber-role admin SPMB atau super admin; sesi diregenerasi setelah berhasil. Logout menginvalidasi sesi. Route `spmb.admin.dashboard` hanya menerima role admin SPMB dan menyajikan statistik status pendaftar serta ringkasan per program. Pengelolaan profil tersedia pada route `spmb.profile.*` bersama untuk akun lintas modul.
+
 Route `admin.users.*` menyediakan daftar, pembuatan akun, dan sinkronisasi role modul melalui `Admin\UserAccessController`. Semua route dilindungi middleware `super-admin`; perubahan role mencatat admin pada pivot dan menjaga agar super admin aktif terakhir tidak dapat dicabut.
 
 Route `admin.students.*` menyediakan CRUD data siswa, impor CSV berbasis template, unduhan template, dan reset sandi akun siswa. Setiap siswa memiliki akun `users` dengan role `siswa` pada modul LMS; seluruh operasi dibatasi middleware super admin dan request tervalidasi.
