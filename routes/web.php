@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\JurusanController;
+use App\Http\Controllers\Admin\KelasController;
+use App\Http\Controllers\Admin\MataPelajaranController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\UserAccessController;
 use App\Http\Controllers\ProfileController;
@@ -60,6 +63,11 @@ Route::middleware('super-admin')
     ->name('admin.')
     ->group(function (): void {
         Route::get('/dashboard', DashboardController::class)->name('dashboard');
+        Route::resource('jurusans', JurusanController::class)->only(['index', 'store', 'update', 'destroy']);
+        Route::resource('kelas', KelasController::class)->only(['index', 'store', 'update', 'destroy']);
+        Route::get('/mata-pelajaran/template', [MataPelajaranController::class, 'template'])->name('mata-pelajaran.template');
+        Route::post('/mata-pelajaran/import', [MataPelajaranController::class, 'import'])->name('mata-pelajaran.import');
+        Route::resource('mata-pelajaran', MataPelajaranController::class)->only(['index', 'store', 'update', 'destroy']);
         Route::get('/students/template', [StudentController::class, 'template'])->name('students.template');
         Route::post('/students/import', [StudentController::class, 'import'])->name('students.import');
         Route::post('/students/{student}/reset-password', [StudentController::class, 'resetPassword'])->name('students.reset-password');
