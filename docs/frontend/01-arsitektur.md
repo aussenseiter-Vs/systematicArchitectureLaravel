@@ -6,6 +6,8 @@
 
 Halaman profil bersama berada di `resources/js/pages/profile/edit.tsx` dan menerima data akun dari route profil terautentikasi pada tiap guard modul. Form menggunakan `useForm`, sementara URL mutasi dihasilkan oleh Wayfinder.
 
+Daftar kelas guru dan mapel siswa memakai halaman bersama `resources/js/pages/lms/classes/index.tsx`, dengan props `audience`, kelas siswa, filter tervalidasi, dan pagination penugasan dari server. Form GET memakai fungsi Wayfinder `lms.guru.kelas.index` atau `lms.siswa.kelas.index`, menampilkan error per field dan loading state. Kartu menampilkan kelas, mapel, nama guru, serta jumlah siswa aktif khusus guru; empty state membedakan siswa belum punya kelas dari hasil filter kosong. Tidak ada tombol palsu menuju materi/tugas/presensi yang belum diimplementasikan. Navigasi hanya menuju portal/profil yang sudah ada; dashboard/login LMS tetap menjadi cakupan tiket #22.
+
 Dashboard super admin ada di `resources/js/pages/admin/dashboard.tsx`. Halaman ini hanya dapat diakses melalui route `admin.dashboard` yang dilindungi middleware `super-admin`; data statistiknya berasal dari props server, bukan query dari klien.
 
 Pengelolaan siswa ada di `resources/js/pages/admin/students/index.tsx`. Halaman ini menggunakan props pagination Inertia, fungsi route Wayfinder untuk CRUD, reset sandi, unduh template, dan impor CSV; keadaan kosong ditampilkan saat belum ada siswa.
