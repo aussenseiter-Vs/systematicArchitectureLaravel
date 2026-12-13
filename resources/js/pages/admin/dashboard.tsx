@@ -12,6 +12,11 @@ type DashboardProps = {
 
 const navigation = [
     { label: 'Dashboard', href: admin.dashboard.url(), current: true },
+    {
+        label: 'Kenaikan kelas',
+        href: admin.gradePromotions.index.url(),
+        current: false,
+    },
     { label: 'Pengguna', href: '#pengguna', current: false },
     { label: 'Modul', href: '#modul', current: false },
 ];
