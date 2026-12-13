@@ -14,6 +14,8 @@ Pengelolaan guru ada di `resources/js/pages/admin/teachers/index.tsx`, dengan fo
 
 Kenaikan kelas menggunakan halaman `resources/js/pages/admin/grade-promotions/index.tsx` untuk mengunduh template CSV dan mengunggah berkas, lalu `preview.tsx` untuk meninjau perubahan sebelum konfirmasi. Keduanya memakai route Wayfinder dan menampilkan empty/error states.
 
+Monitoring dan rekap presensi admin berada di `resources/js/pages/admin/attendance/`. Form GET memakai Wayfinder dan menampilkan error filter; monitoring melakukan polling props jadwal/ringkasan setiap 30 detik melalui `usePoll`. Rekap bulanan menampilkan jumlah harian per status, detail tanggal, penanda status berbeda antar-mapel, serta pagination server. Kedua halaman memakai `AdminLayout` dan menyediakan empty state tanpa mengasumsikan bahwa catatan kosong berarti Alpa.
+
 `vite.config.ts` menggabungkan plugin Inertia, React, Tailwind CSS, dan Wayfinder. `resources/js/actions`, `resources/js/routes`, dan `resources/js/wayfinder` berisi keluaran Wayfinder; jangan memperlakukan berkas hasil generasi sebagai sumber kebenaran route.
 
 ## Batas tanggung jawab

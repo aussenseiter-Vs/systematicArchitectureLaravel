@@ -68,6 +68,12 @@ export default function AdminLayout({ children, title }: AdminLayoutProps) {
                             >
                                 Jadwal
                             </Link>
+                            <Link
+                                className="rounded-lg px-4 py-3 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
+                                href={admin.attendance.index()}
+                            >
+                                Monitoring Presensi
+                            </Link>
                         </nav>
                     </aside>
 
