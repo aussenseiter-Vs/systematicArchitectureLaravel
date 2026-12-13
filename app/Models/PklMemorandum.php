@@ -18,8 +18,17 @@ class PklMemorandum extends Model
     use HasFactory;
 
     protected $fillable = [
-        'pkl_partner_id', 'uploaded_by', 'title', 'agreement_number', 'starts_on', 'ends_on',
-        'description', 'file_path', 'original_file_name', 'file_size', 'is_public',
+        'pkl_partner_id',
+        'uploaded_by',
+        'title',
+        'agreement_number',
+        'starts_on',
+        'ends_on',
+        'description',
+        'file_path',
+        'original_file_name',
+        'file_size',
+        'is_public',
     ];
 
     protected function casts(): array

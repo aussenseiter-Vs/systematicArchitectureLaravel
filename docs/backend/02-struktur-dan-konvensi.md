@@ -13,3 +13,5 @@
 Ikuti struktur Laravel yang ada sebelum menambah lapisan baru. Tempatkan validasi dan otorisasi pada batas server; hindari controller yang mencampur terlalu banyak tanggung jawab. Gunakan factory untuk data test dan periksa perubahan perilaku dengan test yang relevan.
 
 Untuk perubahan PHP, jalankan `vendor/bin/pint --dirty --format agent`; jalankan test terfokus dengan `php artisan test --compact` dan analisis statis dengan `composer run types:check` bila relevan. Keputusan penambahan modul atau perubahan dependensi dicatat di [decisions](./decisions/README.md).
+
+Administrasi PKL berada di `app/Http/Controllers/Pkl/` dan dilindungi role admin modul PKL. Data siswa memperluas model bersama `Student`; pembimbing dan tempat PKL memakai model terpisah. Berkas MoU disimpan privat pada disk `local`, dengan metadata pada `PklMemorandum`.
