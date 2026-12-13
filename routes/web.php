@@ -6,6 +6,8 @@ use App\Http\Controllers\Admin\ScheduleController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\TeacherController;
 use App\Http\Controllers\Admin\UserAccessController;
+use App\Http\Controllers\Lms\StudentAttendanceController;
+use App\Http\Controllers\Lms\TeacherAttendanceController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -57,6 +59,32 @@ foreach (['pkl', 'spmb', 'lms'] as $module) {
                 ->name('profile.avatar.delete');
         });
 }
+
+Route::middleware('module.access:lms,guru')
+    ->prefix('lms/teacher')
+    ->name('lms.teacher.')
+    ->group(function (): void {
+        Route::get('/assignments/{teachingAssignment}/attendance', [TeacherAttendanceController::class, 'index'])
+            ->name('attendance.index');
+        Route::post('/assignments/{teachingAssignment}/attendance/open', [TeacherAttendanceController::class, 'open'])
+            ->name('attendance.open');
+        Route::post('/assignments/{teachingAssignment}/attendance/close', [TeacherAttendanceController::class, 'close'])
+            ->name('attendance.close');
+        Route::post('/assignments/{teachingAssignment}/attendance/manual', [TeacherAttendanceController::class, 'saveManual'])
+            ->name('attendance.manual');
+        Route::get('/assignments/{teachingAssignment}/attendance/qr', [TeacherAttendanceController::class, 'qr'])
+            ->name('attendance.qr');
+    });
+
+Route::middleware('module.access:lms,siswa')
+    ->prefix('lms/student/attendance')
+    ->name('lms.student.attendance.')
+    ->group(function (): void {
+        Route::get('/camera', [StudentAttendanceController::class, 'camera'])->name('camera');
+        Route::post('/scan/{token}', [StudentAttendanceController::class, 'scan'])->name('scan');
+        Route::get('/result', [StudentAttendanceController::class, 'result'])->name('result');
+        Route::get('/history', [StudentAttendanceController::class, 'history'])->name('history');
+    });
 
 Route::middleware('super-admin')
     ->prefix('admin')
