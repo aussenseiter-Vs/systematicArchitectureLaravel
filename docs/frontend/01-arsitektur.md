@@ -4,6 +4,8 @@
 
 `resources/js/app.tsx` menginisialisasi aplikasi Inertia. Landing page ada di `resources/js/pages/welcome.tsx`; route `home` dan entry publik modul pada `routes/web.php` menampilkannya bersama halaman `resources/js/pages/modules/entry.tsx`. Middleware `app/Http/Middleware/HandleInertiaRequests.php` membagikan nama aplikasi dan pengguna yang terautentikasi sebagai props bersama.
 
+Halaman publik SPMB berada di `resources/js/pages/spmb/`: dashboard untuk memeriksa status, formulir pengajuan, dan konfirmasi yang menampilkan nomor pendaftaran. Halaman memakai props Inertia dan URL dari Wayfinder; data pribadi pendaftar tidak disajikan sebagai hasil pencarian publik.
+
 Halaman profil bersama berada di `resources/js/pages/profile/edit.tsx` dan menerima data akun dari route profil terautentikasi pada tiap guard modul. Form menggunakan `useForm`, sementara URL mutasi dihasilkan oleh Wayfinder.
 
 Dashboard super admin ada di `resources/js/pages/admin/dashboard.tsx`. Halaman ini hanya dapat diakses melalui route `admin.dashboard` yang dilindungi middleware `super-admin`; data statistiknya berasal dari props server, bukan query dari klien.
