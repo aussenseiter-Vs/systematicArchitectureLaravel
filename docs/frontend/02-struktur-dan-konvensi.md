@@ -16,3 +16,5 @@ Pemeriksaan: `npm run check`, `npm run types:check`, dan `npm run build` bila pe
 Halaman administrasi PKL berada di `resources/js/pages/pkl/admin/` dan menggunakan `PklAdminLayout` untuk navigasi antardaftar siswa, pembimbing, tempat PKL, dan arsip MoU.
 
 Pengajuan mandiri siswa dan riwayat penempatan berada di `resources/js/pages/pkl/applications/`. Daftar admin menampilkan status pengajuan; surat rekomendasi menggunakan tampilan cetak ramah kertas dengan aksi browser **Cetak / Simpan PDF**.
+
+Antrean persetujuan PKL berada di `resources/js/pages/pkl/approval/`; hanya pengajuan pada tahap aktif yang diotorisasi untuk approver saat ini yang ditampilkan. Riwayat tahap, pencatat, waktu, dan catatan keputusan juga ditampilkan pada status pengajuan siswa.
