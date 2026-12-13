@@ -14,3 +14,5 @@ Ikuti gaya berkas yang sudah ada sebelum menambah konvensi baru. Simpan kode yan
 Pemeriksaan: `npm run check`, `npm run types:check`, dan `npm run build` bila perubahan memengaruhi bundel. Jangan menyunting keluaran Wayfinder secara manual.
 
 Halaman administrasi PKL berada di `resources/js/pages/pkl/admin/` dan menggunakan `PklAdminLayout` untuk navigasi antardaftar siswa, pembimbing, tempat PKL, dan arsip MoU.
+
+Pengajuan mandiri siswa dan riwayat penempatan berada di `resources/js/pages/pkl/applications/`. Daftar admin menampilkan status pengajuan; surat rekomendasi menggunakan tampilan cetak ramah kertas dengan aksi browser **Cetak / Simpan PDF**.

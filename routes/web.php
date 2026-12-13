@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\ScheduleController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\TeacherController;
 use App\Http\Controllers\Admin\UserAccessController;
+use App\Http\Controllers\Pkl\PlacementController as PklPlacementController;
 use App\Http\Controllers\Pkl\StudentController as PklStudentController;
 use App\Http\Controllers\Pkl\SupervisorController as PklSupervisorController;
 use App\Http\Controllers\Pkl\WorkplaceController as PklWorkplaceController;
@@ -61,6 +62,14 @@ foreach (['pkl', 'spmb', 'lms'] as $module) {
         });
 }
 
+Route::prefix('pkl')
+    ->name('pkl.')
+    ->middleware('module.access:pkl')
+    ->group(function (): void {
+        Route::get('/applications', [PklPlacementController::class, 'application'])->name('applications.index');
+        Route::post('/applications', [PklPlacementController::class, 'submitApplication'])->name('applications.store');
+    });
+
 Route::prefix('pkl/admin')
     ->name('pkl.admin.')
     ->middleware('module.access:pkl,admin')
@@ -80,6 +89,9 @@ Route::prefix('pkl/admin')
         Route::get('/workplaces/{workplace}', [PklWorkplaceController::class, 'show'])->name('workplaces.show');
         Route::put('/workplaces/{workplace}', [PklWorkplaceController::class, 'update'])->name('workplaces.update');
         Route::delete('/workplaces/{workplace}', [PklWorkplaceController::class, 'destroy'])->name('workplaces.destroy');
+        Route::get('/placements', [PklPlacementController::class, 'adminIndex'])->name('placements.index');
+        Route::get('/placements/{placement}/recommendation', [PklPlacementController::class, 'recommendation'])
+            ->name('placements.recommendation');
         Route::post('/workplaces/{workplace}/memorandums', [PklWorkplaceController::class, 'storeMemorandum'])
             ->name('workplaces.memorandums.store');
         Route::delete('/memorandums/{memorandum}', [PklWorkplaceController::class, 'destroyMemorandum'])
