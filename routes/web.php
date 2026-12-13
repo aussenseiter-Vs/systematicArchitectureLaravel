@@ -6,10 +6,24 @@ use App\Http\Controllers\Admin\ScheduleController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\TeacherController;
 use App\Http\Controllers\Admin\UserAccessController;
+use App\Http\Controllers\Lms\LearningMaterialController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
+
+Route::middleware('module.access:lms,guru')->group(function (): void {
+    Route::get('/lms/guru/kelas/{assignment}/materi', [LearningMaterialController::class, 'teacher'])->name('lms.guru.materi.index');
+    Route::post('/lms/guru/kelas/{assignment}/materi', [LearningMaterialController::class, 'store'])->name('lms.guru.materi.store');
+    Route::put('/lms/guru/materi/{material}', [LearningMaterialController::class, 'update'])->name('lms.guru.materi.update');
+    Route::delete('/lms/guru/materi/{material}', [LearningMaterialController::class, 'destroy'])->name('lms.guru.materi.destroy');
+});
+Route::middleware('module.access:lms,siswa')->group(function (): void {
+    Route::get('/lms/siswa/kelas/{assignment}/materi', [LearningMaterialController::class, 'student'])->name('lms.siswa.materi.index');
+    Route::post('/lms/siswa/materi/{material}/complete', [LearningMaterialController::class, 'complete'])->name('lms.siswa.materi.complete');
+});
+Route::get('/lms/materials/{material}/file', [LearningMaterialController::class, 'download'])
+    ->middleware('module.access:lms,guru,siswa')->name('lms.materials.file');
 
 Route::inertia('/pkl', 'modules/entry', [
     'module' => [

@@ -18,6 +18,10 @@ Fondasi akses lintas modul menggunakan satu tabel `users`, guard sesi `pkl`, `sp
 
 Route profil setiap modul memakai middleware akses modul dan controller bersama untuk mengubah nama, sandi, serta avatar akun yang sama. Email dan role tidak dapat diubah melalui fitur profil; upload avatar divalidasi dan disimpan pada disk `public`.
 
+Materi LMS dikelola guru melalui `lms.guru.materi.*`; daftar siswa ada pada `lms.siswa.materi.index`, penyelesaian pada `lms.siswa.materi.complete`, dan unduhan terotorisasi pada `lms.materials.file`. `LearningMaterialPolicy` memeriksa guard/role, kepemilikan penugasan, siswa aktif, keanggotaan kelas saat ini, serta status guru sumber. Mode bebas, berurutan, manual, dan terjadwal diterapkan ulang pada unduhan dan penyelesaian, bukan hanya pada UI. Berbagi lintas kelas hanya berlaku untuk mapel, tahun ajaran, dan semester yang sama; guru penerima hanya dapat membaca, bukan mengubah.
+
+Lampiran maksimal 10 MB disimpan pada disk `local` privat, dengan nama acak dan whitelist MIME/ekstensi. Props tidak mengandung path penyimpanan; materi terkunci tidak mengirim deskripsi, tautan, atau akses lampiran. Penggantian menyimpan metadata dalam transaksi dan membersihkan unggahan baru jika transaksi gagal; lampiran lama dihapus setelah sukses. Penghapusan materi membersihkan lampiran dan completion terkait. Daftar dipaginasi 12 item, menggunakan subquery pendahulu dan completion siswa yang diambil sekaligus untuk menghindari query per kartu. Kontrak akses/penyimpanan, urutan, dan batas cleanup dicatat pada [ADR-G025](../decisions/025-materi-lms-privat.md).
+
 Belum ada `routes/api.php` maupun endpoint API aplikasi yang bisa didokumentasikan sebagai operasi pada OpenAPI. Jangan menyimpulkan bahwa arsitektur API, autentikasi token, atau pemisahan domain NexxaEdu telah diadopsi proyek ini.
 
 ## Batas tanggung jawab
