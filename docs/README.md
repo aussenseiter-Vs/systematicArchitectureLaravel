@@ -11,6 +11,6 @@
 | [backend](./backend/README.md)                              | Arsitektur dan keputusan khusus server                                  |
 | [openapi.yaml](./openapi.yaml)                              | Kontrak OpenAPI untuk endpoint API aplikasi yang benar-benar ada        |
 
-**Kondisi saat ini:** proyek adalah aplikasi Laravel dengan Inertia React. Halaman landing publik menyediakan pintu masuk ke placeholder PKL, SPMB, dan LMS; fondasi guard dan akses lintas modul tersedia, tetapi fitur modul belum diimplementasikan dan belum ada endpoint API aplikasi yang perlu dicatat sebagai operasi OpenAPI.
+**Kondisi saat ini:** proyek adalah aplikasi Laravel dengan Inertia React. Halaman landing publik menyediakan pintu masuk PKL, SPMB, dan LMS; fondasi guard serta profil lintas modul tersedia. PKL sudah memiliki login, logout, dan dashboard sesuai peran, sedangkan penempatan/persetujuan masih menunggu tiket lanjutan. Pengelolaan admin berjalan melalui halaman Inertia; belum ada endpoint API aplikasi yang perlu dicatat sebagai operasi OpenAPI.
 
 Perbarui dokumen yang relevan ketika kode atau keputusan berubah. Jangan mendokumentasikan rancangan sebagai fitur yang telah diimplementasikan.

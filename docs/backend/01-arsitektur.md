@@ -18,6 +18,12 @@ Fondasi akses lintas modul menggunakan satu tabel `users`, guard sesi `pkl`, `sp
 
 Route profil setiap modul memakai middleware akses modul dan controller bersama untuk mengubah nama, sandi, serta avatar akun yang sama. Email dan role tidak dapat diubah melalui fitur profil; upload avatar divalidasi dan disimpan pada disk `public`.
 
+PKL memiliki login GET/POST (`pkl.login`, `pkl.login.process`), logout POST (`pkl.logout`), dan dashboard (`pkl.dashboard`). Login memverifikasi sandi dan akses PKL aktif **sebelum** membuat sesi guard `pkl`, dengan pesan gagal generik; lima kegagalan per email/IP mengunci percobaan 60 detik, ditambah batas 20 request per IP per menit. Sukses merotasi ID sesi/token CSRF dan membersihkan hitungan kegagalan. Tidak ada registrasi publik atau remember-me baru. Logout hanya menghapus sesi PKL pada perangkat ini lalu merotasi ID/token, tanpa menghapus sesi guard lain.
+
+Dashboard memeriksa ulang akses setiap request. Admin PKL melihat jumlah akun PKL aktif dan pemberi persetujuan aktif (pengguna multi-role dihitung sekali); empat role persetujuan hanya mendapat identitas/peran sendiri dan ruang kerja persetujuan, tanpa statistik global. Super admin diarahkan ke panel bersama; middleware panel memilih guard super admin aktif, bukan akun reguler pertama yang kebetulan login. Props `auth.user` pada route modul memakai guard modul tersebut, sedangkan props panel dievaluasi setelah guard berwenang dipilih. Guest dashboard mengikuti kontrak `module.access` yang sudah ada (401), tanpa mengubah kontrak modul lain.
+
+Dashboard PKL belum menampilkan penempatan/pengajuan karena alur itu menjadi cakupan tiket #16–#18. Data yang belum tersedia ditampilkan sebagai empty state, bukan angka nol hasil asumsi. Flag `must_change_password` ditampilkan sebagai pengingat menuju profil; tiket ini tidak mengklaim enforcement wajib ganti sandi.
+
 Belum ada `routes/api.php` maupun endpoint API aplikasi yang bisa didokumentasikan sebagai operasi pada OpenAPI. Jangan menyimpulkan bahwa arsitektur API, autentikasi token, atau pemisahan domain NexxaEdu telah diadopsi proyek ini.
 
 ## Batas tanggung jawab
