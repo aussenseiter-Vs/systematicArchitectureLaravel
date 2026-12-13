@@ -6,10 +6,19 @@ use App\Http\Controllers\Admin\ScheduleController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\TeacherController;
 use App\Http\Controllers\Admin\UserAccessController;
+use App\Http\Controllers\Pkl\AuthController as PklAuthController;
+use App\Http\Controllers\Pkl\DashboardController as PklDashboardController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
+
+Route::get('/pkl/login', [PklAuthController::class, 'create'])->name('pkl.login');
+Route::post('/pkl/login', [PklAuthController::class, 'store'])
+    ->middleware('throttle:20,1')->name('pkl.login.process');
+Route::post('/pkl/logout', [PklAuthController::class, 'destroy'])->name('pkl.logout');
+Route::get('/pkl/dashboard', PklDashboardController::class)
+    ->middleware('module.access:pkl')->name('pkl.dashboard');
 
 Route::inertia('/pkl', 'modules/entry', [
     'module' => [

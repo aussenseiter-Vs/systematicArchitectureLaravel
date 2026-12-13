@@ -12,13 +12,16 @@ class EnsureSuperAdmin
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $user = Auth::guard('web')->user()
-            ?? Auth::guard('pkl')->user()
-            ?? Auth::guard('spmb')->user()
-            ?? Auth::guard('lms')->user();
+        foreach (['web', 'pkl', 'spmb', 'lms'] as $guard) {
+            $user = Auth::guard($guard)->user();
 
-        abort_unless($user instanceof User && $user->isSuperAdmin(), 403);
+            if ($user instanceof User && $user->isSuperAdmin()) {
+                Auth::shouldUse($guard);
 
-        return $next($request);
+                return $next($request);
+            }
+        }
+
+        abort(403);
     }
 }

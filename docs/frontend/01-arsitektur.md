@@ -6,6 +6,8 @@
 
 Halaman profil bersama berada di `resources/js/pages/profile/edit.tsx` dan menerima data akun dari route profil terautentikasi pada tiap guard modul. Form menggunakan `useForm`, sementara URL mutasi dihasilkan oleh Wayfinder.
 
+Login PKL berada di `resources/js/pages/pkl/auth/login.tsx`; form `useForm` mengirim ke Wayfinder, menampilkan error validasi/lockout, menonaktifkan tombol saat request berlangsung, dan mengosongkan sandi setelah request. Dashboard `resources/js/pages/pkl/dashboard.tsx` menerima peran, kapabilitas tampilan, dan statistik terotorisasi dari server. Tautan profil dan form logout juga memakai Wayfinder. Pintu masuk placeholder PKL menyediakan tautan login, tanpa mengubah route publik `/pkl` yang dikerjakan pada tiket #14. Ruang kerja pengelolaan/persetujuan ditandai sebagai migrasi lanjutan, bukan tautan menuju endpoint yang belum ada.
+
 Dashboard super admin ada di `resources/js/pages/admin/dashboard.tsx`. Halaman ini hanya dapat diakses melalui route `admin.dashboard` yang dilindungi middleware `super-admin`; data statistiknya berasal dari props server, bukan query dari klien.
 
 Pengelolaan siswa ada di `resources/js/pages/admin/students/index.tsx`. Halaman ini menggunakan props pagination Inertia, fungsi route Wayfinder untuk CRUD, reset sandi, unduh template, dan impor CSV; keadaan kosong ditampilkan saat belum ada siswa.
