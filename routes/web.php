@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\StudentController;
+use App\Http\Controllers\Admin\UserAccessController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -63,4 +64,9 @@ Route::middleware('super-admin')
         Route::post('/students/import', [StudentController::class, 'import'])->name('students.import');
         Route::post('/students/{student}/reset-password', [StudentController::class, 'resetPassword'])->name('students.reset-password');
         Route::resource('students', StudentController::class)->only(['index', 'store', 'update', 'destroy']);
+        Route::get('/users', [UserAccessController::class, 'index'])->name('users.index');
+        Route::get('/users/create', [UserAccessController::class, 'create'])->name('users.create');
+        Route::post('/users', [UserAccessController::class, 'store'])->name('users.store');
+        Route::get('/users/{user}/access', [UserAccessController::class, 'edit'])->name('users.access');
+        Route::put('/users/{user}/access', [UserAccessController::class, 'update'])->name('users.access.update');
     });
