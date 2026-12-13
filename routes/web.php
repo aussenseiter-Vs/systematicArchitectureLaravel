@@ -6,6 +6,9 @@ use App\Http\Controllers\Admin\ScheduleController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\TeacherController;
 use App\Http\Controllers\Admin\UserAccessController;
+use App\Http\Controllers\Pkl\StudentController as PklStudentController;
+use App\Http\Controllers\Pkl\SupervisorController as PklSupervisorController;
+use App\Http\Controllers\Pkl\WorkplaceController as PklWorkplaceController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -57,6 +60,35 @@ foreach (['pkl', 'spmb', 'lms'] as $module) {
                 ->name('profile.avatar.delete');
         });
 }
+
+Route::prefix('pkl/admin')
+    ->name('pkl.admin.')
+    ->middleware('module.access:pkl,admin')
+    ->group(function (): void {
+        Route::get('/students', [PklStudentController::class, 'index'])->name('students.index');
+        Route::post('/students', [PklStudentController::class, 'store'])->name('students.store');
+        Route::put('/students/{student}', [PklStudentController::class, 'update'])->name('students.update');
+        Route::delete('/students/{student}', [PklStudentController::class, 'destroy'])->name('students.destroy');
+
+        Route::get('/supervisors', [PklSupervisorController::class, 'index'])->name('supervisors.index');
+        Route::post('/supervisors', [PklSupervisorController::class, 'store'])->name('supervisors.store');
+        Route::put('/supervisors/{supervisor}', [PklSupervisorController::class, 'update'])->name('supervisors.update');
+        Route::delete('/supervisors/{supervisor}', [PklSupervisorController::class, 'destroy'])->name('supervisors.destroy');
+
+        Route::get('/workplaces', [PklWorkplaceController::class, 'index'])->name('workplaces.index');
+        Route::post('/workplaces', [PklWorkplaceController::class, 'store'])->name('workplaces.store');
+        Route::get('/workplaces/{workplace}', [PklWorkplaceController::class, 'show'])->name('workplaces.show');
+        Route::put('/workplaces/{workplace}', [PklWorkplaceController::class, 'update'])->name('workplaces.update');
+        Route::delete('/workplaces/{workplace}', [PklWorkplaceController::class, 'destroy'])->name('workplaces.destroy');
+        Route::post('/workplaces/{workplace}/memorandums', [PklWorkplaceController::class, 'storeMemorandum'])
+            ->name('workplaces.memorandums.store');
+        Route::delete('/memorandums/{memorandum}', [PklWorkplaceController::class, 'destroyMemorandum'])
+            ->name('memorandums.destroy');
+        Route::patch('/memorandums/{memorandum}/visibility', [PklWorkplaceController::class, 'updateMemorandumVisibility'])
+            ->name('memorandums.visibility');
+        Route::get('/memorandums/{memorandum}/download', [PklWorkplaceController::class, 'downloadMemorandum'])
+            ->name('memorandums.download');
+    });
 
 Route::middleware('super-admin')
     ->prefix('admin')
