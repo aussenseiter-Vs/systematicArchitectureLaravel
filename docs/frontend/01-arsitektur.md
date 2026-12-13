@@ -4,6 +4,8 @@
 
 `resources/js/app.tsx` menginisialisasi aplikasi Inertia. Landing page ada di `resources/js/pages/welcome.tsx`; route `home` dan entry publik modul pada `routes/web.php` menampilkannya bersama halaman `resources/js/pages/modules/entry.tsx`. Middleware `app/Http/Middleware/HandleInertiaRequests.php` membagikan nama aplikasi dan pengguna yang terautentikasi sebagai props bersama.
 
+Halaman profil bersama berada di `resources/js/pages/profile/edit.tsx` dan menerima data akun dari route profil terautentikasi pada tiap guard modul. Form menggunakan `useForm`, sementara URL mutasi dihasilkan oleh Wayfinder.
+
 `vite.config.ts` menggabungkan plugin Inertia, React, Tailwind CSS, dan Wayfinder. `resources/js/actions`, `resources/js/routes`, dan `resources/js/wayfinder` berisi keluaran Wayfinder; jangan memperlakukan berkas hasil generasi sebagai sumber kebenaran route.
 
 ## Batas tanggung jawab

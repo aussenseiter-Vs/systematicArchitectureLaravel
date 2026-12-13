@@ -1,6 +1,6 @@
 # Dokumentasi backend
 
-Backend menggunakan Laravel. Kode aplikasi mencakup route `home`, model `User`, middleware Inertia, dan fondasi identitas serta akses lintas modul. Belum ada modul API aplikasi dalam `routes/api.php`.
+Backend menggunakan Laravel. Kode aplikasi mencakup route publik, profil dengan akses per modul, model `User`, middleware Inertia, dan fondasi identitas lintas modul. Belum ada modul API aplikasi dalam `routes/api.php`.
 
 | Dokumen                                                      | Tujuan                                     |
 | ------------------------------------------------------------ | ------------------------------------------ |
