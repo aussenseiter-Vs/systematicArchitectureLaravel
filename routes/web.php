@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -51,3 +52,10 @@ foreach (['pkl', 'spmb', 'lms'] as $module) {
                 ->name('profile.avatar.delete');
         });
 }
+
+Route::middleware('super-admin')
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function (): void {
+        Route::get('/dashboard', DashboardController::class)->name('dashboard');
+    });
