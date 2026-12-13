@@ -3,7 +3,7 @@
 use Inertia\Testing\AssertableInertia as Assert;
 
 it('renders the public landing page without authenticated user data', function () {
-    $response = $this->get(route('home'));
+    $response = $this->withoutVite()->get(route('home'));
 
     $response->assertOk()
         ->assertInertia(fn (Assert $page) => $page
@@ -13,7 +13,7 @@ it('renders the public landing page without authenticated user data', function (
 });
 
 it('renders a public entry page for each module', function (string $routeName, string $moduleCode) {
-    $response = $this->get(route($routeName));
+    $response = $this->withoutVite()->get(route($routeName));
 
     $response->assertOk()
         ->assertInertia(fn (Assert $page) => $page
@@ -25,7 +25,6 @@ it('renders a public entry page for each module', function (string $routeName, s
             ->where('auth.user', null)
             ->etc());
 })->with([
-    'PKL portal' => ['pkl.entry', 'pkl'],
     'SPMB portal' => ['spmb.entry', 'spmb'],
     'LMS portal' => ['lms.entry', 'lms'],
 ]);

@@ -18,6 +18,8 @@ Fondasi akses lintas modul menggunakan satu tabel `users`, guard sesi `pkl`, `sp
 
 Route profil setiap modul memakai middleware akses modul dan controller bersama untuk mengubah nama, sandi, serta avatar akun yang sama. Email dan role tidak dapat diubah melalui fitur profil; upload avatar divalidasi dan disimpan pada disk `public`.
 
+Portal publik PKL menyediakan ringkasan mitra, formulir pengajuan tanpa login, dan direktori perusahaan/MOU. Pengajuan disimpan terpisah dari data siswa aktif agar halaman publik tidak membocorkan nama, NIS, atau daftar siswa; permintaan dibatasi rate limit dan memvalidasi pilihan mitra kembali di server. File MOU hanya bisa diunduh melalui route publik jika record menandainya `is_public` dan filenya tersedia pada disk privat `local`.
+
 Belum ada `routes/api.php` maupun endpoint API aplikasi yang bisa didokumentasikan sebagai operasi pada OpenAPI. Jangan menyimpulkan bahwa arsitektur API, autentikasi token, atau pemisahan domain NexxaEdu telah diadopsi proyek ini.
 
 ## Batas tanggung jawab
