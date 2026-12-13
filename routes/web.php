@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\GradePromotionController;
+use App\Http\Controllers\Admin\ScheduleController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\TeacherController;
 use App\Http\Controllers\Admin\UserAccessController;
@@ -66,6 +67,14 @@ Route::middleware('super-admin')
         Route::get('/grade-promotions/template', [GradePromotionController::class, 'template'])->name('grade-promotions.template');
         Route::post('/grade-promotions/preview', [GradePromotionController::class, 'preview'])->name('grade-promotions.preview');
         Route::post('/grade-promotions/execute', [GradePromotionController::class, 'execute'])->name('grade-promotions.execute');
+        Route::get('/bell-schedule', [ScheduleController::class, 'bellSchedule'])->name('bell-schedule.edit');
+        Route::put('/bell-schedule', [ScheduleController::class, 'updateBellSchedule'])->name('bell-schedule.update');
+        Route::get('/schedules/import', [ScheduleController::class, 'importPage'])->name('schedules.import');
+        Route::get('/schedules/import/template', [ScheduleController::class, 'template'])->name('schedules.import.template');
+        Route::get('/schedules/export', [ScheduleController::class, 'export'])->name('schedules.export');
+        Route::post('/schedules/import', [ScheduleController::class, 'import'])->name('schedules.import.process');
+        Route::get('/schedules/import/results', [ScheduleController::class, 'importResults'])->name('schedules.import-results');
+        Route::resource('schedules', ScheduleController::class)->except(['show']);
         Route::get('/students/template', [StudentController::class, 'template'])->name('students.template');
         Route::post('/students/import', [StudentController::class, 'import'])->name('students.import');
         Route::post('/students/{student}/reset-password', [StudentController::class, 'resetPassword'])->name('students.reset-password');
