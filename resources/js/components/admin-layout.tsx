@@ -53,6 +53,21 @@ export default function AdminLayout({ children, title }: AdminLayoutProps) {
                             >
                                 Kelola Pengguna
                             </Link>
+                            <Link
+                                aria-current={
+                                    title === 'Jadwal Pelajaran'
+                                        ? 'page'
+                                        : undefined
+                                }
+                                className={`rounded-lg px-4 py-3 text-sm font-medium ${
+                                    title === 'Jadwal Pelajaran'
+                                        ? 'bg-blue-50 font-semibold text-blue-800 dark:bg-blue-950/50 dark:text-blue-200'
+                                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+                                }`}
+                                href={admin.schedules.index()}
+                            >
+                                Jadwal
+                            </Link>
                         </nav>
                     </aside>
 
