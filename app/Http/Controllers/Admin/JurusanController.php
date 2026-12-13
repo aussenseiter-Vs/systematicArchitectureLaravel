@@ -43,7 +43,7 @@ class JurusanController extends Controller
         return to_route('admin.jurusans.index')->with('status', 'Jurusan berhasil dihapus.');
     }
 
-    /** @return array{kode: string, nama: string, deskripsi: ?string} */
+    /** @return array<string, mixed> */
     private function validated(Request $request, ?Jurusan $jurusan = null): array
     {
         return $request->validate([

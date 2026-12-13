@@ -85,7 +85,7 @@ class MataPelajaranController extends Controller
         return to_route('admin.mata-pelajaran.index')->with('status', "{$inserted} mata pelajaran berhasil diimpor.");
     }
 
-    /** @return array{kode: string, nama: string, jurusan_id: ?int} */
+    /** @return array<string, mixed> */
     private function validated(Request $request, ?MataPelajaran $mataPelajaran = null): array
     {
         return $request->validate([

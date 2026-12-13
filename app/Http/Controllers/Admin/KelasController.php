@@ -42,7 +42,7 @@ class KelasController extends Controller
         return to_route('admin.kelas.index')->with('status', 'Kelas berhasil dihapus.');
     }
 
-    /** @return array{nama_kelas: string, tingkat: string, jurusan_id: int} */
+    /** @return array<string, mixed> */
     private function validated(Request $request, ?Kelas $kelas = null): array
     {
         return $request->validate([
