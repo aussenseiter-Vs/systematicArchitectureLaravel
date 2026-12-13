@@ -57,6 +57,12 @@ export default function PklAdminLayout({
                             >
                                 Penempatan
                             </Link>
+                            <Link
+                                className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:border-blue-500 dark:border-slate-700 dark:bg-slate-900"
+                                href={pkl.approval.index.url()}
+                            >
+                                Persetujuan
+                            </Link>
                         </nav>
                     </header>
                     {children}

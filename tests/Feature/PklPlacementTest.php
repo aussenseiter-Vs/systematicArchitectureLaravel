@@ -152,6 +152,12 @@ it('restricts management and serves recommendation only for approved placements'
         ->assertInertia(fn ($page) => $page->has('placements.data', 1));
 
     $placement->update(['status' => PklPlacement::STATUS_APPROVED]);
+    $placement->update([
+        'approval_wali_kelas_status' => 'approved',
+        'approval_guru_bk_status' => 'approved',
+        'approval_kesiswaan_status' => 'approved',
+        'approval_kepala_jurusan_status' => 'approved',
+    ]);
     $this->actingAs(placementPklAdmin(), 'pkl')
         ->get(route('pkl.admin.placements.recommendation', $placement))
         ->assertOk()

@@ -35,9 +35,20 @@ class PlacementController extends Controller
         return Inertia::render('pkl/applications/index', [
             'student' => $student->only(['id', 'nis', 'name', 'class_name']),
             'placements' => $student->placements()
-                ->with(['workplace:id,name,address,industry', 'supervisor:id,name'])
+                ->with([
+                    'workplace:id,name,address,industry',
+                    'supervisor:id,name',
+                    'approverWaliKelas:id,name',
+                    'approverGuruBk:id,name',
+                    'approverKesiswaan:id,name',
+                    'approverKepalaJurusan:id,name',
+                ])
                 ->latest()
-                ->get(),
+                ->get()
+                ->map(fn (PklPlacement $placement): array => [
+                    ...$placement->toArray(),
+                    'approval_progress' => $placement->approvalProgress(),
+                ]),
             'workplaces' => $workplaces,
             'supervisors' => PklSupervisor::query()->orderBy('name')->get(['id', 'name']),
         ]);

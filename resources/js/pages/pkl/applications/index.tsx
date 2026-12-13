@@ -21,6 +21,14 @@ type Placement = {
     notes: string | null;
     workplace: Pick<Workplace, 'name' | 'address' | 'industry'>;
     supervisor: Supervisor | null;
+    approval_progress: {
+        key: string;
+        label: string;
+        status: string;
+        notes: string | null;
+        at: string | null;
+        approver: string | null;
+    }[];
 };
 
 type Props = {
@@ -101,6 +109,43 @@ export default function ApplicationPage({
                                         <p className="mt-2 text-sm">
                                             {placement.notes}
                                         </p>
+                                    )}
+                                    {placement.status !== 'rejected' && (
+                                        <ol className="mt-4 grid gap-2 border-t border-slate-200 pt-4 sm:grid-cols-2 dark:border-slate-700">
+                                            {placement.approval_progress.map(
+                                                (stage) => (
+                                                    <li
+                                                        className="rounded-lg bg-slate-50 p-3 text-sm dark:bg-slate-800"
+                                                        key={stage.key}
+                                                    >
+                                                        <div className="flex justify-between gap-2">
+                                                            <span className="font-medium">
+                                                                {stage.label}
+                                                            </span>
+                                                            <span>
+                                                                {stage.status ===
+                                                                'approved'
+                                                                    ? 'Disetujui'
+                                                                    : stage.status ===
+                                                                        'rejected'
+                                                                      ? 'Ditolak'
+                                                                      : 'Menunggu'}
+                                                            </span>
+                                                        </div>
+                                                        {stage.approver && (
+                                                            <p className="mt-1 text-xs text-slate-500">
+                                                                {stage.approver}
+                                                            </p>
+                                                        )}
+                                                        {stage.notes && (
+                                                            <p className="mt-1 text-xs">
+                                                                {stage.notes}
+                                                            </p>
+                                                        )}
+                                                    </li>
+                                                ),
+                                            )}
+                                        </ol>
                                     )}
                                 </article>
                             ))}

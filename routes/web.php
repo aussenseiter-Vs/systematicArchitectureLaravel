@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\ScheduleController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\TeacherController;
 use App\Http\Controllers\Admin\UserAccessController;
+use App\Http\Controllers\Pkl\ApprovalController as PklApprovalController;
 use App\Http\Controllers\Pkl\PlacementController as PklPlacementController;
 use App\Http\Controllers\Pkl\StudentController as PklStudentController;
 use App\Http\Controllers\Pkl\SupervisorController as PklSupervisorController;
@@ -68,6 +69,9 @@ Route::prefix('pkl')
     ->group(function (): void {
         Route::get('/applications', [PklPlacementController::class, 'application'])->name('applications.index');
         Route::post('/applications', [PklPlacementController::class, 'submitApplication'])->name('applications.store');
+        Route::get('/approval', [PklApprovalController::class, 'index'])->name('approval.index');
+        Route::post('/approval/{placement}/approve', [PklApprovalController::class, 'approve'])->name('approval.approve');
+        Route::post('/approval/{placement}/reject', [PklApprovalController::class, 'reject'])->name('approval.reject');
     });
 
 Route::prefix('pkl/admin')
