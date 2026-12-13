@@ -6,11 +6,13 @@
 
 Halaman profil bersama berada di `resources/js/pages/profile/edit.tsx` dan menerima data akun dari route profil terautentikasi pada tiap guard modul. Form menggunakan `useForm`, sementara URL mutasi dihasilkan oleh Wayfinder.
 
-Dashboard super admin ada di `resources/js/pages/admin/dashboard.tsx`. Halaman ini hanya dapat diakses melalui route `admin.dashboard` yang dilindungi middleware `super-admin`; data statistiknya berasal dari props server, bukan query dari klien.
+Dashboard super admin ada di `resources/js/pages/admin/dashboard.tsx`. Halaman ini hanya dapat diakses melalui route `admin.dashboard` yang dilindungi middleware `super-admin`; data statistiknya berasal dari props server, bukan query dari klien. Navigasi dashboard mengarah ke arsip modul ajar admin.
 
 Pengelolaan siswa ada di `resources/js/pages/admin/students/index.tsx`. Halaman ini menggunakan props pagination Inertia, fungsi route Wayfinder untuk CRUD, reset sandi, unduh template, dan impor CSV; keadaan kosong ditampilkan saat belum ada siswa.
 
 Pengelolaan guru ada di `resources/js/pages/admin/teachers/index.tsx`, dengan form akun, penugasan mengajar, dan wali kelas. Data dan otorisasi tetap ditentukan server; komponen hanya menyajikan props dan mengirim form melalui route Wayfinder.
+
+Arsip modul ajar super admin ada di `resources/js/pages/admin/teaching-modules/index.tsx`. Halaman menampilkan guru, mapel, kelas, tanggal unggah, pencarian, pagination, dan tautan unduhan yang melewati route backend terproteksi.
 
 Kenaikan kelas menggunakan halaman `resources/js/pages/admin/grade-promotions/index.tsx` untuk mengunduh template CSV dan mengunggah berkas, lalu `preview.tsx` untuk meninjau perubahan sebelum konfirmasi. Keduanya memakai route Wayfinder dan menampilkan empty/error states.
 

@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\GradePromotionController;
 use App\Http\Controllers\Admin\ScheduleController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\TeacherController;
+use App\Http\Controllers\Admin\TeachingModuleController;
 use App\Http\Controllers\Admin\UserAccessController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -63,6 +64,8 @@ Route::middleware('super-admin')
     ->name('admin.')
     ->group(function (): void {
         Route::get('/dashboard', DashboardController::class)->name('dashboard');
+        Route::get('/teaching-modules', [TeachingModuleController::class, 'index'])->name('teaching-modules.index');
+        Route::get('/teaching-modules/{teachingModule}/file', [TeachingModuleController::class, 'download'])->name('teaching-modules.download');
         Route::get('/grade-promotions', [GradePromotionController::class, 'index'])->name('grade-promotions.index');
         Route::get('/grade-promotions/template', [GradePromotionController::class, 'template'])->name('grade-promotions.template');
         Route::post('/grade-promotions/preview', [GradePromotionController::class, 'preview'])->name('grade-promotions.preview');

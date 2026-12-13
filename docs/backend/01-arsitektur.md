@@ -12,6 +12,8 @@ Route `admin.students.*` menyediakan CRUD data siswa, impor CSV berbasis templat
 
 Route `admin.teachers.*` menyediakan pengelolaan akun guru LMS, penugasan mata pelajaran/kelas, serta penetapan wali kelas per periode. Penugasan memakai tabel terpisah dengan constraint unik per guru/periode dan per kelas/periode agar data ganda tidak tersimpan.
 
+Route `admin.teaching-modules.*` menyediakan arsip modul ajar untuk super admin, termasuk pencarian berdasarkan judul/nama guru dan unduhan file melalui route yang tetap dilindungi middleware `super-admin`. Modul ajar merupakan dokumen administratif guru, bukan materi belajar yang ditampilkan kepada siswa.
+
 Route `admin.grade-promotions.*` menyediakan template CSV per kelas, pratinjau server-side, dan eksekusi kenaikan kelas. Data preview disimpan dalam session yang diikat ke admin dan kedaluwarsa setelah 30 menit; eksekusi memvalidasi ulang kelas siswa di dalam transaksi sebelum mengubah kelas/status, lalu mencatat ringkasan audit.
 
 Fondasi akses lintas modul menggunakan satu tabel `users`, guard sesi `pkl`, `spmb`, dan `lms`, serta role yang dibatasi oleh modul melalui tabel `modules`, `roles`, dan `user_role`. Middleware `module.access:<modul>[,<role>...]` memeriksa status aktif, akses modul, dan role opsional; `super-admin` hanya mengizinkan akun aktif yang ditandai super admin. Tidak ada akun admin awal yang dibuat otomatis.
