@@ -6,6 +6,8 @@
 
 Halaman profil bersama berada di `resources/js/pages/profile/edit.tsx` dan menerima data akun dari route profil terautentikasi pada tiap guard modul. Form menggunakan `useForm`, sementara URL mutasi dihasilkan oleh Wayfinder.
 
+Materi guru/siswa berada di `resources/js/pages/lms/materials/`. Halaman bersama menampilkan konten atau alasan terkunci yang diputuskan server; guru pemilik mendapat form tambah/ubah, pengaturan akses/berbagi, penggantian/penghapusan lampiran, dan konfirmasi penghapusan materi. Guru lain hanya membaca materi yang dibagikan. Siswa dapat menandai materi terbuka sebagai selesai. Form multipart menggunakan POST dengan method spoofing untuk perubahan, Wayfinder, error/loading/progress states, serta elemen berlabel. Deskripsi ditampilkan sebagai teks, tautan referensi dibatasi HTTP/HTTPS oleh server, dan unduhan memakai elemen `a` biasa menuju endpoint privat (bukan URL publik maupun kunjungan Inertia). Pagination dan empty state tersedia. Integrasi tombol dari daftar kelas #23 dapat dilakukan setelah kedua PR digabungkan; tiket ini tidak menyalin halaman kelas dari branch yang belum terintegrasi.
+
 Dashboard super admin ada di `resources/js/pages/admin/dashboard.tsx`. Halaman ini hanya dapat diakses melalui route `admin.dashboard` yang dilindungi middleware `super-admin`; data statistiknya berasal dari props server, bukan query dari klien.
 
 Pengelolaan siswa ada di `resources/js/pages/admin/students/index.tsx`. Halaman ini menggunakan props pagination Inertia, fungsi route Wayfinder untuk CRUD, reset sandi, unduh template, dan impor CSV; keadaan kosong ditampilkan saat belum ada siswa.
