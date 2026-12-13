@@ -14,6 +14,8 @@ Route `admin.teachers.*` menyediakan pengelolaan akun guru LMS, penugasan mata p
 
 Route `admin.grade-promotions.*` menyediakan template CSV per kelas, pratinjau server-side, dan eksekusi kenaikan kelas. Data preview disimpan dalam session yang diikat ke admin dan kedaluwarsa setelah 30 menit; eksekusi memvalidasi ulang kelas siswa di dalam transaksi sebelum mengubah kelas/status, lalu mencatat ringkasan audit.
 
+Route `lms.teacher.grades.*` menyediakan rekap nilai hanya untuk guru pemilik `TeachingAssignment`. Bobot tugas, STS, SAS, dan sikap disimpan per penugasan dengan total wajib 100%; STS/SAS dan predikat/catatan sikap disimpan per siswa. Rata-rata tugas diambil hanya dari submission yang sudah dinilai, dan nilai akhir dihitung server-side. Rekap bisa diekspor sebagai XLSX. Route `lms.teacher.lesson-plans.*` mengelola arsip modul ajar PDF/DOC/DOCX di disk privat; unggah, unduh, dan hapus selalu memeriksa kepemilikan penugasan sehingga siswa dan guru lain tidak memperoleh akses.
+
 Fondasi akses lintas modul menggunakan satu tabel `users`, guard sesi `pkl`, `spmb`, dan `lms`, serta role yang dibatasi oleh modul melalui tabel `modules`, `roles`, dan `user_role`. Middleware `module.access:<modul>[,<role>...]` memeriksa status aktif, akses modul, dan role opsional; `super-admin` hanya mengizinkan akun aktif yang ditandai super admin. Tidak ada akun admin awal yang dibuat otomatis.
 
 Route profil setiap modul memakai middleware akses modul dan controller bersama untuk mengubah nama, sandi, serta avatar akun yang sama. Email dan role tidak dapat diubah melalui fitur profil; upload avatar divalidasi dan disimpan pada disk `public`.
