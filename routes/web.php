@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
@@ -27,3 +28,26 @@ Route::inertia('/lms', 'modules/entry', [
         'description' => 'Portal pembelajaran untuk guru dan siswa.',
     ],
 ])->name('lms.entry');
+
+foreach (['pkl', 'spmb', 'lms'] as $module) {
+    Route::prefix($module)
+        ->name($module.'.')
+        ->middleware('module.access:'.$module)
+        ->group(function () use ($module): void {
+            Route::get('/profile', [ProfileController::class, 'edit'])
+                ->defaults('module', $module)
+                ->name('profile.edit');
+            Route::put('/profile', [ProfileController::class, 'update'])
+                ->defaults('module', $module)
+                ->name('profile.update');
+            Route::put('/profile/password', [ProfileController::class, 'updatePassword'])
+                ->defaults('module', $module)
+                ->name('profile.password');
+            Route::post('/profile/avatar', [ProfileController::class, 'updateAvatar'])
+                ->defaults('module', $module)
+                ->name('profile.avatar');
+            Route::delete('/profile/avatar', [ProfileController::class, 'deleteAvatar'])
+                ->defaults('module', $module)
+                ->name('profile.avatar.delete');
+        });
+}
