@@ -42,6 +42,18 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+        'pkl' => [
+            'driver' => 'session',
+            'provider' => 'users',
+        ],
+        'spmb' => [
+            'driver' => 'session',
+            'provider' => 'users',
+        ],
+        'lms' => [
+            'driver' => 'session',
+            'provider' => 'users',
+        ],
     ],
 
     /*
