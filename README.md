@@ -2,6 +2,8 @@
 
 Aplikasi Laravel 13 dengan Inertia 3, React 19, TypeScript, dan Tailwind CSS 4. Portal awal menyediakan landing page serta pintu masuk placeholder ke modul PKL, SPMB, dan LMS; lihat [dokumentasi proyek](docs/README.md) untuk arsitektur, aturan kode, dan catatan keputusan.
 
+Fitur presensi LMS untuk guru dan siswa tersedia pada rute `/lms/teacher/assignments/{id}/attendance` dan `/lms/student/attendance`. Guru dapat membuka sesi QR dinamis, mencatat presensi manual, dan meninjau roster; siswa dapat memindai QR atau melihat riwayat pribadi. Sesi QR berlaku selama satu jam dan token bertanda tangan berganti tiap 30 detik.
+
 ## Prasyarat
 
 - PHP 8.3 atau lebih baru, beserta ekstensi yang diperlukan Laravel dan SQLite
