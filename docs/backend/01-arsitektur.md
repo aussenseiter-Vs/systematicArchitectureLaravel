@@ -20,6 +20,12 @@ Fondasi akses lintas modul menggunakan satu tabel `users`, guard sesi `pkl`, `sp
 
 Route profil setiap modul memakai middleware akses modul dan controller bersama untuk mengubah nama, sandi, serta avatar akun yang sama. Email dan role tidak dapat diubah melalui fitur profil; upload avatar divalidasi dan disimpan pada disk `public`.
 
+Tugas LMS memakai `LearningTask`, `TaskGroup`, `TaskGroupMember`, dan `TaskSubmission`. Route `lms.guru.tugas.*` membatasi pengelolaan serta penilaian pada guru pengampu; `lms.siswa.tugas.*` memeriksa siswa aktif, kelas saat ini, dan guru LMS aktif. Waktu mulai, penutupan guru, serta deadline diperiksa ulang di dalam transaksi pengumpulan. Instruksi tetap dapat dibaca setelah pengumpulan ditutup. Kelompok berisi 2–8 siswa kelas yang sama, satu kelompok per siswa per tugas, dan menyertakan pembuat sebagai ketua. Anggota tidak dapat diganti melalui API ini; hanya ketua dapat mengirim setelah seluruh anggota divalidasi ulang.
+
+Satu `TaskSubmission` mewakili individu **atau** seluruh kelompok. Nilai 0–100, catatan, dan audit penilai disimpan sekali; pengiriman ulang menaikkan `revision` dan mengosongkan nilai/catatan/audit. Penilaian harus menyertakan revisi yang ditinjau agar jawaban baru tidak dinilai memakai form lama. Row lock tugas dan unique/composite foreign key menjaga keanggotaan, pengumpulan, serta penilaian. Gradebook #27 perlu menggabungkan pengumpulan kelompok dengan `TaskGroupMember`, bukan membuat tabel jawaban tandingan.
+
+Lampiran instruksi/jawaban (maksimal 10 MB, whitelist MIME dan ekstensi) berada pada disk privat `local`. Props hanya mengirim indikator berkas; unduhan `lms.tasks.file` dan `lms.submissions.file` memeriksa policy, namespace path, serta memakai attachment, `nosniff`, dan cache privat/no-store. Hanya guru pemilik, pengirim individu, atau anggota kelompok yang berhak membaca jawaban. Penggantian/gagal transaksi membersihkan berkas terkait, dan penghapusan tugas melalui controller membersihkan seluruh lampiran. Kontrak serta batas cascade administratif dijelaskan di [ADR-G026](../decisions/026-tugas-kelompok-dan-penilaian.md).
+
 Belum ada `routes/api.php` maupun endpoint API aplikasi yang bisa didokumentasikan sebagai operasi pada OpenAPI. Jangan menyimpulkan bahwa arsitektur API, autentikasi token, atau pemisahan domain NexxaEdu telah diadopsi proyek ini.
 
 ## Batas tanggung jawab

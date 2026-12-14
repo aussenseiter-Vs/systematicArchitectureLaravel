@@ -7,11 +7,31 @@ use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\TeacherController;
 use App\Http\Controllers\Admin\UserAccessController;
 use App\Http\Controllers\Lms\DashboardController as LmsDashboardController;
+use App\Http\Controllers\Lms\LearningTaskController;
 use App\Http\Controllers\Lms\LoginController as LmsLoginController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
+
+Route::middleware('module.access:lms,guru')->group(function (): void {
+    Route::get('/lms/guru/kelas/{assignment}/tugas', [LearningTaskController::class, 'teacherIndex'])->name('lms.guru.tugas.index');
+    Route::post('/lms/guru/kelas/{assignment}/tugas', [LearningTaskController::class, 'store'])->name('lms.guru.tugas.store');
+    Route::get('/lms/guru/tugas/{task}', [LearningTaskController::class, 'teacherShow'])->name('lms.guru.tugas.show');
+    Route::put('/lms/guru/tugas/{task}', [LearningTaskController::class, 'update'])->name('lms.guru.tugas.update');
+    Route::delete('/lms/guru/tugas/{task}', [LearningTaskController::class, 'destroy'])->name('lms.guru.tugas.destroy');
+    Route::put('/lms/guru/submissions/{submission}/grade', [LearningTaskController::class, 'grade'])->name('lms.guru.tugas.grade');
+});
+Route::middleware('module.access:lms,siswa')->group(function (): void {
+    Route::get('/lms/siswa/kelas/{assignment}/tugas', [LearningTaskController::class, 'studentIndex'])->name('lms.siswa.tugas.index');
+    Route::get('/lms/siswa/tugas/{task}', [LearningTaskController::class, 'studentShow'])->name('lms.siswa.tugas.show');
+    Route::post('/lms/siswa/tugas/{task}/groups', [LearningTaskController::class, 'createGroup'])->name('lms.siswa.tugas.groups');
+    Route::post('/lms/siswa/tugas/{task}/submit', [LearningTaskController::class, 'submit'])->name('lms.siswa.tugas.submit');
+});
+Route::middleware('module.access:lms,guru,siswa')->group(function (): void {
+    Route::get('/lms/tasks/{task}/file', [LearningTaskController::class, 'taskFile'])->name('lms.tasks.file');
+    Route::get('/lms/submissions/{submission}/file', [LearningTaskController::class, 'submissionFile'])->name('lms.submissions.file');
+});
 
 Route::inertia('/pkl', 'modules/entry', [
     'module' => [
