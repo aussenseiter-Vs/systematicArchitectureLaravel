@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\UserAccessController;
 use App\Http\Controllers\Lms\DashboardController as LmsDashboardController;
 use App\Http\Controllers\Lms\LearningTaskController;
 use App\Http\Controllers\Lms\LoginController as LmsLoginController;
+use App\Http\Controllers\Lms\TeacherGradeController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -90,6 +91,20 @@ foreach (['pkl', 'spmb', 'lms'] as $module) {
                 ->name('profile.avatar.delete');
         });
 }
+
+Route::prefix('lms/teacher')
+    ->name('lms.teacher.')
+    ->middleware('module.access:lms,guru')
+    ->group(function (): void {
+        Route::get('/grades', [TeacherGradeController::class, 'index'])->name('grades.index');
+        Route::get('/grades/{teachingAssignment}', [TeacherGradeController::class, 'show'])->name('grades.show');
+        Route::put('/grades/{teachingAssignment}/weights', [TeacherGradeController::class, 'updateWeights'])->name('grades.weights');
+        Route::put('/grades/{teachingAssignment}', [TeacherGradeController::class, 'updateGrades'])->name('grades.update');
+        Route::get('/grades/{teachingAssignment}/export', [TeacherGradeController::class, 'export'])->name('grades.export');
+        Route::post('/grades/{teachingAssignment}/lesson-plans', [TeacherGradeController::class, 'storeModule'])->name('lesson-plans.store');
+        Route::get('/lesson-plans/{module}/download', [TeacherGradeController::class, 'downloadModule'])->name('lesson-plans.download');
+        Route::delete('/lesson-plans/{module}', [TeacherGradeController::class, 'destroyModule'])->name('lesson-plans.destroy');
+    });
 
 Route::middleware('super-admin')
     ->prefix('admin')

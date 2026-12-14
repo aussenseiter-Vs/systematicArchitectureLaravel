@@ -118,6 +118,12 @@ function ProfileActions() {
             >
                 Profil
             </Link>
+            <Link
+                href={lms.teacher.grades.index.url()}
+                className="rounded-lg bg-white/15 px-4 py-2 text-sm font-semibold hover:bg-white/25"
+            >
+                Rekap nilai
+            </Link>
             <Form action={lms.logout.url()} method="post">
                 <button className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-blue-900">
                     Keluar
