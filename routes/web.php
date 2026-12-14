@@ -6,9 +6,9 @@ use App\Http\Controllers\Admin\ScheduleController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\TeacherController;
 use App\Http\Controllers\Admin\UserAccessController;
-use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Lms\DashboardController as LmsDashboardController;
 use App\Http\Controllers\Lms\LoginController as LmsLoginController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
