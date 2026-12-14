@@ -6,18 +6,21 @@ use App\Http\Controllers\Admin\ScheduleController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\TeacherController;
 use App\Http\Controllers\Admin\UserAccessController;
+use App\Http\Controllers\Pkl\PublicApplicationController;
+use App\Http\Controllers\Pkl\PublicDashboardController;
+use App\Http\Controllers\Pkl\PublicPartnerController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
 
-Route::inertia('/pkl', 'modules/entry', [
-    'module' => [
-        'code' => 'pkl',
-        'name' => 'Praktik Kerja Lapangan',
-        'description' => 'Portal penempatan dan pendampingan praktik kerja lapangan.',
-    ],
-])->name('pkl.entry');
+Route::get('/pkl', PublicDashboardController::class)->name('pkl.entry');
+Route::get('/pkl/pengajuan', [PublicApplicationController::class, 'create'])->name('pkl.applications.create');
+Route::post('/pkl/pengajuan', [PublicApplicationController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('pkl.applications.store');
+Route::get('/pkl/mitra-mou', [PublicPartnerController::class, 'index'])->name('pkl.partners.index');
+Route::get('/pkl/mitra-mou/{memorandum}/file', [PublicPartnerController::class, 'file'])->name('pkl.memoranda.file');
 
 Route::inertia('/spmb', 'modules/entry', [
     'module' => [
