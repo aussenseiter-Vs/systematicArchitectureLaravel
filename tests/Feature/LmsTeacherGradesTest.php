@@ -182,10 +182,16 @@ it('uses graded task submissions for the task average when the task workflow exi
         $table->id();
         $table->foreignId('learning_task_id');
         $table->foreignId('student_id');
+        $table->foreignId('task_group_id')->nullable();
         $table->decimal('score', 5, 2)->nullable();
         $table->timestamp('graded_at')->nullable();
     });
-
+    Schema::create('task_group_members', function ($table): void {
+        $table->id();
+        $table->foreignId('learning_task_id');
+        $table->foreignId('task_group_id');
+        $table->foreignId('student_id');
+    });
     $teacher = lmsTeacher();
     $assignment = lmsTeachingAssignment($teacher);
     $student = Student::factory()->create(['class_name' => $assignment->class_name]);
@@ -199,12 +205,14 @@ it('uses graded task submissions for the task average when the task workflow exi
         [
             'learning_task_id' => $taskOne,
             'student_id' => $student->id,
+            'task_group_id' => null,
             'score' => 80,
             'graded_at' => now(),
         ],
         [
             'learning_task_id' => $taskTwo,
             'student_id' => $student->id,
+            'task_group_id' => null,
             'score' => 100,
             'graded_at' => now(),
         ],
@@ -215,6 +223,92 @@ it('uses graded task submissions for the task average when the task workflow exi
         ->assertInertia(fn (Assert $page) => $page
             ->where('students.0.task_average', 90)
             ->where('students.0.graded_tasks', 2)
+            ->etc());
+});
+
+it('includes every member of graded group task submissions and excludes reset or other assignment grades', function () {
+    Schema::create('learning_tasks', function ($table): void {
+        $table->id();
+        $table->foreignId('teaching_assignment_id');
+    });
+    Schema::create('task_submissions', function ($table): void {
+        $table->id();
+        $table->foreignId('learning_task_id');
+        $table->foreignId('student_id');
+        $table->foreignId('task_group_id')->nullable();
+        $table->decimal('score', 5, 2)->nullable();
+        $table->timestamp('graded_at')->nullable();
+    });
+    Schema::create('task_group_members', function ($table): void {
+        $table->id();
+        $table->foreignId('learning_task_id');
+        $table->foreignId('task_group_id');
+        $table->foreignId('student_id');
+    });
+    Schema::create('task_groups', function ($table): void {
+        $table->id();
+        $table->foreignId('learning_task_id');
+        $table->foreignId('leader_id');
+        $table->string('name');
+    });
+
+    $teacher = lmsTeacher();
+    $assignment = lmsTeachingAssignment($teacher);
+    $leader = Student::factory()->create(['class_name' => $assignment->class_name]);
+    $member = Student::factory()->create(['class_name' => $assignment->class_name]);
+    $tasks = [];
+
+    foreach ([0, 100, null] as $score) {
+        $taskId = (int) DB::table('learning_tasks')->insertGetId([
+            'teaching_assignment_id' => $assignment->id,
+        ]);
+        $groupId = $taskId + 100;
+        $tasks[] = [$taskId, $groupId, $score];
+        DB::table('task_groups')->insert([
+            'id' => $groupId,
+            'learning_task_id' => $taskId,
+            'leader_id' => $leader->id,
+            'name' => "Kelompok {$taskId}",
+        ]);
+
+        foreach ([$leader, $member] as $student) {
+            DB::table('task_group_members')->insert([
+                'learning_task_id' => $taskId,
+                'task_group_id' => $groupId,
+                'student_id' => $student->id,
+            ]);
+        }
+    }
+
+    foreach ($tasks as [$taskId, $groupId, $score]) {
+        DB::table('task_submissions')->insert([
+            'learning_task_id' => $taskId,
+            'student_id' => $leader->id,
+            'task_group_id' => $groupId,
+            'score' => $score,
+            'graded_at' => $score === null ? null : now(),
+        ]);
+    }
+
+    $otherAssignment = lmsTeachingAssignment($teacher, ['subject_name' => 'Matematika']);
+    $otherTaskId = (int) DB::table('learning_tasks')->insertGetId([
+        'teaching_assignment_id' => $otherAssignment->id,
+    ]);
+    DB::table('task_submissions')->insert([
+        'learning_task_id' => $otherTaskId,
+        'student_id' => $leader->id,
+        'task_group_id' => null,
+        'score' => 20,
+        'graded_at' => now(),
+    ]);
+
+    $this->actingAs($teacher, 'lms')
+        ->get(route('lms.teacher.grades.show', $assignment))
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('students.0.task_average', 50)
+            ->where('students.0.graded_tasks', 2)
+            ->where('students.1.task_average', 50)
+            ->where('students.1.graded_tasks', 2)
             ->etc());
 });
 

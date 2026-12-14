@@ -286,18 +286,31 @@ class TeacherGradeController extends Controller
      */
     private function taskAverages(TeachingAssignment $teachingAssignment, array $studentIds): array
     {
-        if ($studentIds === [] || ! Schema::hasTable('task_submissions') || ! Schema::hasTable('learning_tasks')) {
+        if (
+            $studentIds === []
+            || ! Schema::hasTable('task_submissions')
+            || ! Schema::hasTable('learning_tasks')
+            || ! Schema::hasTable('task_group_members')
+        ) {
             return [];
         }
 
         return DB::table('task_submissions')
             ->join('learning_tasks', 'learning_tasks.id', '=', 'task_submissions.learning_task_id')
+            ->leftJoin('task_group_members', function ($join): void {
+                $join->on('task_group_members.task_group_id', '=', 'task_submissions.task_group_id')
+                    ->on('task_group_members.learning_task_id', '=', 'task_submissions.learning_task_id');
+            })
             ->where('learning_tasks.teaching_assignment_id', $teachingAssignment->id)
-            ->whereIn('task_submissions.student_id', $studentIds)
+            ->where(function ($query): void {
+                $query->whereNull('task_submissions.task_group_id')
+                    ->orWhereNotNull('task_group_members.student_id');
+            })
+            ->whereIn(DB::raw('CASE WHEN task_submissions.task_group_id IS NULL THEN task_submissions.student_id ELSE task_group_members.student_id END'), $studentIds)
             ->whereNotNull('task_submissions.graded_at')
             ->whereNotNull('task_submissions.score')
-            ->groupBy('task_submissions.student_id')
-            ->select('task_submissions.student_id')
+            ->groupByRaw('CASE WHEN task_submissions.task_group_id IS NULL THEN task_submissions.student_id ELSE task_group_members.student_id END')
+            ->selectRaw('CASE WHEN task_submissions.task_group_id IS NULL THEN task_submissions.student_id ELSE task_group_members.student_id END as student_id')
             ->selectRaw('AVG(task_submissions.score) as average')
             ->selectRaw('COUNT(*) as count')
             ->get()
