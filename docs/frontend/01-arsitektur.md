@@ -6,6 +6,8 @@
 
 Halaman profil bersama berada di `resources/js/pages/profile/edit.tsx` dan menerima data akun dari route profil terautentikasi pada tiap guard modul. Form menggunakan `useForm`, sementara URL mutasi dihasilkan oleh Wayfinder.
 
+Tugas LMS berada di `resources/js/pages/lms/tasks/`: daftar kelas dipaginasi, halaman detail menampilkan instruksi serta pengumpulan yang telah dibatasi server, dan form bersama mengatur tugas/waktu buka-tutup. Guru dapat mengubah/menghapus tugas dan menilai revisi jawaban; siswa membentuk kelompok, mengirim teks/tautan/berkas, serta membaca jawaban/nilai sendiri atau kelompoknya. Hanya ketua mendapat form kirim kelompok. Form memakai Wayfinder, label input, loading/error/upload progress, konfirmasi penghapusan, dan method spoofing untuk perubahan multipart. Deskripsi/jawaban disajikan sebagai teks; tautan eksternal HTTP/HTTPS memakai `noopener noreferrer`, unduhan privat memakai `a`, bukan visit Inertia. Tautan daftar berasal dari route tugas sendiri, tanpa menyalin halaman kelas/login di PR lain.
+
 Dashboard super admin ada di `resources/js/pages/admin/dashboard.tsx`. Halaman ini hanya dapat diakses melalui route `admin.dashboard` yang dilindungi middleware `super-admin`; data statistiknya berasal dari props server, bukan query dari klien.
 
 Pengelolaan siswa ada di `resources/js/pages/admin/students/index.tsx`. Halaman ini menggunakan props pagination Inertia, fungsi route Wayfinder untuk CRUD, reset sandi, unduh template, dan impor CSV; keadaan kosong ditampilkan saat belum ada siswa.
