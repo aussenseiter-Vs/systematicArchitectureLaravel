@@ -26,6 +26,16 @@ it('renders a public entry page for each module', function (string $routeName, s
             ->etc());
 })->with([
     'PKL portal' => ['pkl.entry', 'pkl'],
-    'SPMB portal' => ['spmb.entry', 'spmb'],
     'LMS portal' => ['lms.entry', 'lms'],
 ]);
+
+it('renders the public SPMB dashboard', function () {
+    $this->get(route('spmb.entry'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('spmb/index')
+            ->where('filters.application_number', '')
+            ->where('result', null)
+            ->where('auth.user', null)
+            ->etc());
+});

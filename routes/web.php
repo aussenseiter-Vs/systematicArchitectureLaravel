@@ -7,6 +7,8 @@ use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\TeacherController;
 use App\Http\Controllers\Admin\UserAccessController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Spmb\PublicApplicationController;
+use App\Http\Controllers\Spmb\PublicDashboardController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
@@ -19,13 +21,11 @@ Route::inertia('/pkl', 'modules/entry', [
     ],
 ])->name('pkl.entry');
 
-Route::inertia('/spmb', 'modules/entry', [
-    'module' => [
-        'code' => 'spmb',
-        'name' => 'Sistem Penerimaan Murid Baru',
-        'description' => 'Informasi dan layanan penerimaan murid baru.',
-    ],
-])->name('spmb.entry');
+Route::get('/spmb', PublicDashboardController::class)->name('spmb.entry');
+Route::get('/spmb/applications/create', [PublicApplicationController::class, 'create'])->name('spmb.applications.create');
+Route::post('/spmb/applications', [PublicApplicationController::class, 'store'])->name('spmb.applications.store');
+Route::get('/spmb/applications/{applicationNumber}/success', [PublicApplicationController::class, 'success'])
+    ->name('spmb.applications.success');
 
 Route::inertia('/lms', 'modules/entry', [
     'module' => [
