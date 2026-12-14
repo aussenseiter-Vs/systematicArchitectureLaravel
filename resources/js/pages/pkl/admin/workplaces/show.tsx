@@ -6,10 +6,10 @@ type Memorandum = {
     id: number;
     title: string | null;
     agreement_number: string | null;
-    valid_from: string | null;
-    valid_until: string | null;
-    notes: string | null;
-    original_filename: string;
+    starts_on: string | null;
+    ends_on: string | null;
+    description: string | null;
+    original_file_name: string | null;
     file_size: number;
     is_public: boolean;
 };
@@ -18,11 +18,11 @@ type Workplace = {
     id: number;
     name: string;
     address: string;
-    industry: string | null;
+    business_field: string | null;
     contact_name: string | null;
     phone: string | null;
     maximum_capacity: number | null;
-    memorandums: Memorandum[];
+    memoranda: Memorandum[];
 };
 
 const input =
@@ -69,8 +69,8 @@ export default function WorkplaceDetails({
                             Bidang usaha
                             <input
                                 className={input}
-                                defaultValue={workplace.industry ?? ''}
-                                name="industry"
+                                defaultValue={workplace.business_field ?? ''}
+                                name="business_field"
                             />
                         </label>
                         <label className="grid gap-1 text-sm sm:col-span-2">
@@ -158,7 +158,7 @@ export default function WorkplaceDetails({
                             Berlaku mulai
                             <input
                                 className={input}
-                                name="valid_from"
+                                name="starts_on"
                                 type="date"
                             />
                         </label>
@@ -166,16 +166,20 @@ export default function WorkplaceDetails({
                             Berlaku sampai
                             <input
                                 className={input}
-                                name="valid_until"
+                                name="ends_on"
                                 type="date"
                             />
                         </label>
                         <label className="grid gap-1 text-sm sm:col-span-2">
                             Keterangan
-                            <textarea className={input} name="notes" rows={2} />
-                            {errors.valid_until && (
+                            <textarea
+                                className={input}
+                                name="description"
+                                rows={2}
+                            />
+                            {errors.ends_on && (
                                 <span className="text-red-700">
-                                    {errors.valid_until}
+                                    {errors.ends_on}
                                 </span>
                             )}
                         </label>
@@ -202,12 +206,12 @@ export default function WorkplaceDetails({
                         administrator PKL.
                     </p>
                 </div>
-                {workplace.memorandums.length === 0 ? (
+                {workplace.memoranda.length === 0 ? (
                     <p className="rounded-lg border border-dashed border-slate-300 p-5 text-sm text-slate-500 dark:border-slate-700">
                         Belum ada arsip MoU.
                     </p>
                 ) : (
-                    workplace.memorandums.map((memorandum) => (
+                    workplace.memoranda.map((memorandum) => (
                         <article
                             className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 p-4 dark:border-slate-700"
                             key={memorandum.id}
@@ -219,18 +223,18 @@ export default function WorkplaceDetails({
                                 <p className="text-sm text-slate-500">
                                     {memorandum.agreement_number ??
                                         'Tanpa nomor'}{' '}
-                                    · {memorandum.original_filename}
+                                    · {memorandum.original_file_name}
                                 </p>
                                 <p className="text-sm text-slate-500">
-                                    {dateInputValue(memorandum.valid_from) ||
+                                    {dateInputValue(memorandum.starts_on) ||
                                         '—'}{' '}
                                     s/d{' '}
-                                    {dateInputValue(memorandum.valid_until) ||
+                                    {dateInputValue(memorandum.ends_on) ||
                                         'Tanpa batas'}
                                 </p>
-                                {memorandum.notes && (
+                                {memorandum.description && (
                                     <p className="mt-1 text-sm">
-                                        {memorandum.notes}
+                                        {memorandum.description}
                                     </p>
                                 )}
                             </div>

@@ -2,8 +2,8 @@
 
 use App\Models\Module;
 use App\Models\PklMemorandum;
+use App\Models\PklPartner;
 use App\Models\PklSupervisor;
-use App\Models\PklWorkplace;
 use App\Models\Role;
 use App\Models\Student;
 use App\Models\User;
@@ -140,15 +140,15 @@ it('manages supervisor records with search and update', function () {
 it('stores and privately downloads workplace memorandum files', function () {
     Storage::fake('local');
     $administrator = pklAdministrator();
-    $workplace = PklWorkplace::factory()->create(['name' => 'Mitra Baru']);
+    $workplace = PklPartner::factory()->create(['name' => 'Mitra Baru']);
 
     $this->actingAs($administrator, 'pkl')
         ->post(route('pkl.admin.workplaces.memorandums.store', $workplace), [
             'title' => 'MoU Sekolah',
             'agreement_number' => 'MOU-2026-01',
-            'valid_from' => '2026-01-01',
-            'valid_until' => '2027-01-01',
-            'notes' => 'Kerja sama praktik',
+            'starts_on' => '2026-01-01',
+            'ends_on' => '2027-01-01',
+            'description' => 'Kerja sama praktik',
             'is_public' => true,
             'file' => UploadedFile::fake()->create('kerja-sama.pdf', 50, 'application/pdf'),
         ])
@@ -156,9 +156,9 @@ it('stores and privately downloads workplace memorandum files', function () {
 
     $memorandum = PklMemorandum::query()->firstOrFail();
     Storage::disk('local')->assertExists($memorandum->file_path);
-    $this->assertDatabaseHas('pkl_memorandums', [
+    $this->assertDatabaseHas('pkl_memoranda', [
         'id' => $memorandum->id,
-        'pkl_workplace_id' => $workplace->id,
+        'pkl_partner_id' => $workplace->id,
         'is_public' => true,
     ]);
 
@@ -175,8 +175,11 @@ it('stores and privately downloads workplace memorandum files', function () {
 it('removes memorandum files when a workplace is deleted', function () {
     Storage::fake('local');
     $administrator = pklAdministrator();
-    $workplace = PklWorkplace::factory()->create();
-    $memorandum = PklMemorandum::factory()->create(['pkl_workplace_id' => $workplace->id]);
+    $workplace = PklPartner::factory()->create();
+    $memorandum = PklMemorandum::factory()->create([
+        'pkl_partner_id' => $workplace->id,
+        'file_path' => 'mou-pkl/example.pdf',
+    ]);
     Storage::disk('local')->put($memorandum->file_path, 'private file');
 
     $this->actingAs($administrator, 'pkl')
@@ -184,5 +187,5 @@ it('removes memorandum files when a workplace is deleted', function () {
         ->assertRedirect(route('pkl.admin.workplaces.index'));
 
     Storage::disk('local')->assertMissing($memorandum->file_path);
-    $this->assertDatabaseMissing('pkl_memorandums', ['id' => $memorandum->id]);
+    $this->assertDatabaseMissing('pkl_memoranda', ['id' => $memorandum->id]);
 });

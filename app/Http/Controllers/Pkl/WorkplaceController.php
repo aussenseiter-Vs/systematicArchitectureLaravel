@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Pkl;
 
 use App\Http\Controllers\Controller;
 use App\Models\PklMemorandum;
-use App\Models\PklWorkplace;
+use App\Models\PklPartner;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -20,41 +20,41 @@ class WorkplaceController extends Controller
         $filters = $request->validate(['search' => ['nullable', 'string', 'max:100']]);
 
         return Inertia::render('pkl/admin/workplaces/index', [
-            'workplaces' => PklWorkplace::query()
-                ->withCount('memorandums')
+            'workplaces' => PklPartner::query()
+                ->withCount('memoranda as memorandums_count')
                 ->when($filters['search'] ?? null, fn ($query, string $search) => $query
                     ->where(fn ($query) => $query
                         ->where('name', 'like', "%{$search}%")
-                        ->orWhere('industry', 'like', "%{$search}%")))
+                        ->orWhere('business_field', 'like', "%{$search}%")))
                 ->orderBy('name')->paginate(15)->withQueryString(),
             'search' => $filters['search'] ?? '',
         ]);
     }
 
-    public function show(PklWorkplace $workplace): Response
+    public function show(PklPartner $workplace): Response
     {
         return Inertia::render('pkl/admin/workplaces/show', [
-            'workplace' => $workplace->load('memorandums'),
+            'workplace' => $workplace->load('memoranda'),
         ]);
     }
 
     public function store(Request $request): RedirectResponse
     {
-        PklWorkplace::create($this->validatedWorkplace($request));
+        PklPartner::create($this->validatedWorkplace($request));
 
         return to_route('pkl.admin.workplaces.index')->with('status', 'Tempat PKL berhasil ditambahkan.');
     }
 
-    public function update(Request $request, PklWorkplace $workplace): RedirectResponse
+    public function update(Request $request, PklPartner $workplace): RedirectResponse
     {
         $workplace->update($this->validatedWorkplace($request));
 
         return to_route('pkl.admin.workplaces.index')->with('status', 'Data tempat PKL berhasil diperbarui.');
     }
 
-    public function destroy(PklWorkplace $workplace): RedirectResponse
+    public function destroy(PklPartner $workplace): RedirectResponse
     {
-        $paths = $workplace->memorandums()->pluck('file_path');
+        $paths = $workplace->memoranda()->pluck('file_path');
         DB::transaction(fn () => $workplace->delete());
         foreach ($paths as $path) {
             if (is_string($path)) {
@@ -65,14 +65,14 @@ class WorkplaceController extends Controller
         return to_route('pkl.admin.workplaces.index')->with('status', 'Tempat PKL dan arsip MoU berhasil dihapus.');
     }
 
-    public function storeMemorandum(Request $request, PklWorkplace $workplace): RedirectResponse
+    public function storeMemorandum(Request $request, PklPartner $workplace): RedirectResponse
     {
         $data = $request->validate([
             'title' => ['nullable', 'string', 'max:255'],
             'agreement_number' => ['nullable', 'string', 'max:100'],
-            'valid_from' => ['nullable', 'date'],
-            'valid_until' => ['nullable', 'date', 'after_or_equal:valid_from'],
-            'notes' => ['nullable', 'string', 'max:2000'],
+            'starts_on' => ['nullable', 'date'],
+            'ends_on' => ['nullable', 'date', 'after_or_equal:starts_on'],
+            'description' => ['nullable', 'string', 'max:2000'],
             'file' => ['required', 'file', 'mimes:pdf,doc,docx,jpg,jpeg,png', 'max:10240'],
             'is_public' => ['sometimes', 'boolean'],
         ]);
@@ -80,10 +80,10 @@ class WorkplaceController extends Controller
         $path = $file->store('pkl/mou', 'local');
 
         try {
-            $workplace->memorandums()->create([
+            $workplace->memoranda()->create([
                 ...$data,
                 'file_path' => $path,
-                'original_filename' => $file->getClientOriginalName(),
+                'original_file_name' => $file->getClientOriginalName(),
                 'file_size' => $file->getSize(),
                 'is_public' => $request->boolean('is_public'),
                 'uploaded_by' => $request->user('pkl')?->id,
@@ -101,7 +101,7 @@ class WorkplaceController extends Controller
 
     public function destroyMemorandum(PklMemorandum $memorandum): RedirectResponse
     {
-        $workplaceId = $memorandum->pkl_workplace_id;
+        $workplaceId = $memorandum->pkl_partner_id;
         $path = $memorandum->file_path;
         $memorandum->delete();
         Storage::disk('local')->delete($path);
@@ -114,7 +114,7 @@ class WorkplaceController extends Controller
         $data = $request->validate(['is_public' => ['required', 'boolean']]);
         $memorandum->update($data);
 
-        return to_route('pkl.admin.workplaces.show', $memorandum->pkl_workplace_id)
+        return to_route('pkl.admin.workplaces.show', $memorandum->pkl_partner_id)
             ->with('status', $memorandum->is_public ? 'Arsip MoU ditandai publik.' : 'Arsip MoU ditandai privat.');
     }
 
@@ -122,7 +122,10 @@ class WorkplaceController extends Controller
     {
         abort_unless(Storage::disk('local')->exists($memorandum->file_path), 404);
 
-        return Storage::disk('local')->download($memorandum->file_path, $memorandum->original_filename);
+        return Storage::disk('local')->download(
+            $memorandum->file_path,
+            $memorandum->original_file_name ?? 'memorandum',
+        );
     }
 
     /** @return array<string, mixed> */
@@ -131,7 +134,7 @@ class WorkplaceController extends Controller
         return $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'address' => ['required', 'string', 'max:2000'],
-            'industry' => ['nullable', 'string', 'max:255'],
+            'business_field' => ['nullable', 'string', 'max:255'],
             'contact_name' => ['nullable', 'string', 'max:255'],
             'phone' => ['nullable', 'string', 'max:20'],
             'maximum_capacity' => ['nullable', 'integer', 'min:1', 'max:100000'],

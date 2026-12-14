@@ -6,7 +6,7 @@ type Workplace = {
     id: number;
     name: string;
     address: string;
-    industry: string | null;
+    business_field: string | null;
     contact_name: string | null;
     phone: string | null;
     maximum_capacity: number | null;
@@ -74,7 +74,7 @@ export default function Workplaces({ workplaces, search }: Props) {
                         </label>
                         <label className="grid gap-1 text-sm">
                             Bidang usaha
-                            <input className={input} name="industry" />
+                            <input className={input} name="business_field" />
                         </label>
                         <label className="grid gap-1 text-sm sm:col-span-2">
                             Alamat
@@ -134,7 +134,7 @@ export default function Workplaces({ workplaces, search }: Props) {
                                         {workplace.name}
                                     </h2>
                                     <p className="text-sm text-slate-500">
-                                        {workplace.industry ??
+                                        {workplace.business_field ??
                                             'Bidang usaha belum diisi'}
                                     </p>
                                 </div>
