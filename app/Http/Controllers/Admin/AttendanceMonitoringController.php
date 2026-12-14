@@ -71,7 +71,8 @@ class AttendanceMonitoringController extends Controller
             ->orderBy('name')->orderBy('id')->paginate(50)->withQueryString();
         $records = AttendanceRecord::query()
             ->join('attendance_sessions', 'attendance_sessions.id', '=', 'attendance_records.attendance_session_id')
-            ->whereBetween('attendance_sessions.date', [$month->toDateString(), $month->endOfMonth()->toDateString()])
+            ->where('attendance_sessions.date', '>=', $month->toDateString())
+            ->where('attendance_sessions.date', '<', $month->addMonth()->toDateString())
             ->whereIn('attendance_sessions.teaching_assignment_id', $this->assignments($filters)->select('id'))
             ->whereIn('student_id', $students->getCollection()->modelKeys())
             ->select(['student_id', 'attendance_sessions.date'])
@@ -81,7 +82,7 @@ class AttendanceMonitoringController extends Controller
 
         $students->through(function (Student $student) use ($records): array {
             $days = $records->get($student->id, collect())->map(fn (AttendanceRecord $record): array => [
-                'date' => $record->getAttribute('date'),
+                'date' => CarbonImmutable::parse($record->getAttribute('date'))->toDateString(),
                 'status' => [1 => 'Izin', 2 => 'Sakit', 3 => 'Alpa', 4 => 'Hadir'][(int) $record->getAttribute('priority')],
                 'mixed' => (int) $record->getAttribute('status_count') > 1,
             ])->sortBy('date')->values();
