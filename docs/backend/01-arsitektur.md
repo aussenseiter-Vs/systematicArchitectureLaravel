@@ -20,6 +20,8 @@ Route profil setiap modul memakai middleware akses modul dan controller bersama 
 
 Portal publik PKL menyediakan ringkasan mitra, formulir pengajuan tanpa login, dan direktori perusahaan/MOU. Pengajuan disimpan terpisah dari data siswa aktif agar halaman publik tidak membocorkan nama, NIS, atau daftar siswa; permintaan dibatasi rate limit dan memvalidasi pilihan mitra kembali di server. File MOU hanya bisa diunduh melalui route publik jika record menandainya `is_public` dan filenya tersedia pada disk privat `local`.
 
+Administrasi siswa, pembimbing, tempat praktik/mitra, dan MoU tersedia di route `pkl.admin.*` dengan akses role admin PKL. Tempat praktik berbagi tabel `pkl_partners` dengan direktori publik; data kontak dan kapasitas ditambahkan melalui migrasi terpisah. MoU privat/publik memakai tabel kanonis `pkl_memoranda` agar unggahan admin dapat dipublikasikan melalui direktori yang sama, sedangkan file tetap disajikan lewat route berotorisasi.
+
 Belum ada `routes/api.php` maupun endpoint API aplikasi yang bisa didokumentasikan sebagai operasi pada OpenAPI. Jangan menyimpulkan bahwa arsitektur API, autentikasi token, atau pemisahan domain NexxaEdu telah diadopsi proyek ini.
 
 ## Batas tanggung jawab

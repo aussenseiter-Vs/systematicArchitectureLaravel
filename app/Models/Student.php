@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Student extends Model
 {
-    protected $fillable = ['user_id', 'nis', 'name', 'email', 'class_name', 'is_active'];
+    protected $fillable = ['user_id', 'nis', 'name', 'email', 'class_name', 'gender', 'phone', 'address', 'is_active'];
 
     /** @use HasFactory<StudentFactory> */
     use HasFactory;
