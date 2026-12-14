@@ -6,12 +6,12 @@ use App\Http\Controllers\Admin\ScheduleController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\TeacherController;
 use App\Http\Controllers\Admin\UserAccessController;
-use App\Http\Controllers\Pkl\StudentController as PklStudentController;
-use App\Http\Controllers\Pkl\SupervisorController as PklSupervisorController;
-use App\Http\Controllers\Pkl\WorkplaceController as PklWorkplaceController;
 use App\Http\Controllers\Pkl\PublicApplicationController;
 use App\Http\Controllers\Pkl\PublicDashboardController;
 use App\Http\Controllers\Pkl\PublicPartnerController;
+use App\Http\Controllers\Pkl\StudentController as PklStudentController;
+use App\Http\Controllers\Pkl\SupervisorController as PklSupervisorController;
+use App\Http\Controllers\Pkl\WorkplaceController as PklWorkplaceController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
