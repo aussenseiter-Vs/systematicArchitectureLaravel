@@ -55,12 +55,19 @@ class PlacementController extends Controller
         ]);
 
         DB::transaction(function () use ($data, $student): void {
+            $lockedStudent = Student::query()
+                ->lockForUpdate()
+                ->whereKey($student->id)
+                ->firstOrFail();
+
+            abort_unless($lockedStudent->is_active, 403, 'Akun siswa tidak aktif.');
+
             $workplace = PklWorkplace::query()
                 ->lockForUpdate()
                 ->whereKey((int) $data['pkl_workplace_id'])
                 ->firstOrFail();
 
-            $hasActiveApplication = $student->placements()->active()->exists();
+            $hasActiveApplication = $lockedStudent->placements()->active()->exists();
 
             if ($hasActiveApplication) {
                 throw ValidationException::withMessages([
@@ -79,7 +86,7 @@ class PlacementController extends Controller
                 ]);
             }
 
-            $student->placements()->create([
+            $lockedStudent->placements()->create([
                 ...$data,
                 'status' => PklPlacement::STATUS_SUBMITTED,
             ]);
@@ -129,6 +136,9 @@ class PlacementController extends Controller
         $user = $request->user('pkl');
         abort_unless($user !== null, 401);
 
-        return $user->student()->firstOrFail();
+        $student = $user->student()->firstOrFail();
+        abort_unless($student->is_active, 403, 'Akun siswa tidak aktif.');
+
+        return $student;
     }
 }

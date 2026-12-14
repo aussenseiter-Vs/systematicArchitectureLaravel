@@ -126,6 +126,23 @@ it('requires the student profile to be linked to the authenticated account', fun
         ->assertNotFound();
 });
 
+it('rejects an inactive linked student before creating a placement application', function () {
+    [$user, $student] = linkedPklStudent();
+    $student->update(['is_active' => false]);
+    $workplace = PklWorkplace::factory()->create();
+
+    $this->actingAs($user, 'pkl')
+        ->post(route('pkl.applications.store'), [
+            'pkl_workplace_id' => $workplace->id,
+            'starts_at' => now()->addWeek()->toDateString(),
+            'ends_at' => now()->addMonths(3)->toDateString(),
+            'academic_year' => '2026/2027',
+        ])
+        ->assertForbidden();
+
+    $this->assertDatabaseMissing('pkl_placements', ['student_id' => $student->id]);
+});
+
 it('restricts management and serves recommendation only for approved placements', function () {
     $workplace = PklWorkplace::factory()->create();
     $supervisor = PklSupervisor::factory()->create();
