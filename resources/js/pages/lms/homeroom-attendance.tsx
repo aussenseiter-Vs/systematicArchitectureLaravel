@@ -23,6 +23,7 @@ type DailyStatus = {
 };
 
 type Props = {
+    errors?: Record<string, string>;
     assignments: Assignment[];
     selectedAssignment: Assignment;
     months: string[];
@@ -44,6 +45,7 @@ export default function HomeroomAttendance({
     classAttendanceRate,
     dates,
     dailyAttendance,
+    errors = {},
 }: Props) {
     return (
         <>
@@ -126,6 +128,14 @@ export default function HomeroomAttendance({
                         </label>
                     </form>
 
+                    {Object.keys(errors).length > 0 && (
+                        <p
+                            role="alert"
+                            className="text-sm text-red-700 dark:text-red-300"
+                        >
+                            {Object.values(errors).join(' ')}
+                        </p>
+                    )}
                     <section className="grid gap-4 sm:grid-cols-2">
                         <article className="rounded-2xl bg-white p-5 shadow-sm dark:bg-slate-900">
                             <p className="text-sm text-slate-500">

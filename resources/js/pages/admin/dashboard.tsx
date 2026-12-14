@@ -18,6 +18,7 @@ const navigation = [
         current: false,
     },
     { label: 'Jadwal', href: admin.schedules.index.url(), current: false },
+    { label: 'Presensi', href: admin.attendance.index.url(), current: false },
     { label: 'Pengguna', href: '#pengguna', current: false },
     { label: 'Modul', href: '#modul', current: false },
 ];

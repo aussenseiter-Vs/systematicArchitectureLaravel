@@ -11,16 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('attendance_records', function (Blueprint $table): void {
+        Schema::create('attendance_records', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('teaching_assignment_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('attendance_session_id')->constrained()->cascadeOnDelete();
             $table->foreignId('student_id')->constrained()->cascadeOnDelete();
-            $table->date('attendance_date');
-            $table->enum('status', ['Hadir', 'Izin', 'Sakit', 'Alpa']);
-            $table->string('note')->nullable();
+            $table->enum('status', ['Hadir', 'Alpa', 'Sakit', 'Izin']);
+            $table->timestamp('recorded_at');
             $table->timestamps();
-            $table->unique(['teaching_assignment_id', 'student_id', 'attendance_date']);
-            $table->index(['attendance_date', 'status']);
+            $table->unique(['attendance_session_id', 'student_id']);
         });
     }
 

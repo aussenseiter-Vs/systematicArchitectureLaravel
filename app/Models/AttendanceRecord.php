@@ -12,23 +12,17 @@ class AttendanceRecord extends Model
     /** @use HasFactory<AttendanceRecordFactory> */
     use HasFactory;
 
-    protected $fillable = [
-        'teaching_assignment_id',
-        'student_id',
-        'attendance_date',
-        'status',
-        'note',
-    ];
+    protected $fillable = ['attendance_session_id', 'student_id', 'status', 'recorded_at'];
 
     protected function casts(): array
     {
-        return ['attendance_date' => 'date'];
+        return ['recorded_at' => 'datetime'];
     }
 
-    /** @return BelongsTo<TeachingAssignment, $this> */
-    public function teachingAssignment(): BelongsTo
+    /** @return BelongsTo<AttendanceSession, $this> */
+    public function session(): BelongsTo
     {
-        return $this->belongsTo(TeachingAssignment::class);
+        return $this->belongsTo(AttendanceSession::class, 'attendance_session_id');
     }
 
     /** @return BelongsTo<Student, $this> */
