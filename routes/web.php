@@ -7,6 +7,8 @@ use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\TeacherController;
 use App\Http\Controllers\Admin\UserAccessController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Spmb\Admin\DashboardController as SpmbDashboardController;
+use App\Http\Controllers\Spmb\Auth\AuthenticatedSessionController as SpmbSessionController;
 use App\Http\Controllers\Spmb\PublicApplicationController;
 use App\Http\Controllers\Spmb\PublicDashboardController;
 use Illuminate\Support\Facades\Route;
@@ -26,6 +28,24 @@ Route::get('/spmb/applications/create', [PublicApplicationController::class, 'cr
 Route::post('/spmb/applications', [PublicApplicationController::class, 'store'])->name('spmb.applications.store');
 Route::get('/spmb/applications/{applicationNumber}/success', [PublicApplicationController::class, 'success'])
     ->name('spmb.applications.success');
+
+Route::middleware('guest:spmb')->group(function (): void {
+    Route::get('/spmb/login', [SpmbSessionController::class, 'create'])->name('spmb.login');
+    Route::post('/spmb/login', [SpmbSessionController::class, 'store'])
+        ->middleware('throttle:6,1')
+        ->name('spmb.login.store');
+});
+
+Route::post('/spmb/logout', [SpmbSessionController::class, 'destroy'])
+    ->middleware('module.access:spmb,admin')
+    ->name('spmb.logout');
+
+Route::prefix('spmb/admin')
+    ->name('spmb.admin.')
+    ->middleware('module.access:spmb,admin')
+    ->group(function (): void {
+        Route::get('/dashboard', SpmbDashboardController::class)->name('dashboard');
+    });
 
 Route::inertia('/lms', 'modules/entry', [
     'module' => [
