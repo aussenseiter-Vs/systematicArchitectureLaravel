@@ -3,39 +3,44 @@
 namespace App\Models;
 
 use Carbon\CarbonImmutable;
+use Database\Factories\AttendanceRecordFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property CarbonImmutable $attendance_date
+ * @property CarbonImmutable $recorded_at
  */
 class AttendanceRecord extends Model
 {
-    public const STATUS_PRESENT = 'present';
+    /** @use HasFactory<AttendanceRecordFactory> */
+    use HasFactory;
 
-    public const STATUS_EXCUSED = 'excused';
+    public const STATUS_PRESENT = 'Hadir';
 
-    public const STATUS_SICK = 'sick';
+    public const STATUS_ABSENT = 'Alpa';
 
-    public const STATUS_ABSENT = 'absent';
+    public const STATUS_SICK = 'Sakit';
+
+    public const STATUS_EXCUSED = 'Izin';
 
     public const SOURCE_QR = 'qr';
 
     public const SOURCE_MANUAL = 'manual';
 
+    /** @var list<string> */
     public const STATUSES = [
         self::STATUS_PRESENT,
-        self::STATUS_EXCUSED,
-        self::STATUS_SICK,
         self::STATUS_ABSENT,
+        self::STATUS_SICK,
+        self::STATUS_EXCUSED,
     ];
 
     protected $fillable = [
-        'teaching_assignment_id',
-        'student_id',
         'attendance_session_id',
-        'attendance_date',
+        'student_id',
         'status',
+        'recorded_at',
         'source',
         'note',
         'recorded_by',
@@ -43,25 +48,19 @@ class AttendanceRecord extends Model
 
     protected function casts(): array
     {
-        return ['attendance_date' => 'date'];
+        return ['recorded_at' => 'datetime'];
     }
 
-    /** @return BelongsTo<TeachingAssignment, $this> */
-    public function teachingAssignment(): BelongsTo
+    /** @return BelongsTo<AttendanceSession, $this> */
+    public function session(): BelongsTo
     {
-        return $this->belongsTo(TeachingAssignment::class);
+        return $this->belongsTo(AttendanceSession::class, 'attendance_session_id');
     }
 
     /** @return BelongsTo<Student, $this> */
     public function student(): BelongsTo
     {
         return $this->belongsTo(Student::class);
-    }
-
-    /** @return BelongsTo<AttendanceSession, $this> */
-    public function attendanceSession(): BelongsTo
-    {
-        return $this->belongsTo(AttendanceSession::class);
     }
 
     /** @return BelongsTo<User, $this> */

@@ -45,14 +45,14 @@ it('allows an assigned teacher to open and close a session and mark the roster m
     $this->actingAs($teacher, 'lms')
         ->post("/lms/teacher/assignments/{$assignment->id}/attendance/manual", [
             'date' => today()->toDateString(),
-            'status' => [$student->id => AttendanceRecord::STATUS_PRESENT],
+            'status' => [$student->id => 'present'],
             'notes' => [$student->id => 'Tepat waktu'],
         ])
         ->assertRedirect();
 
     $this->assertDatabaseHas('attendance_records', [
         'student_id' => $student->id,
-        'teaching_assignment_id' => $assignment->id,
+        'attendance_session_id' => $session->id,
         'status' => AttendanceRecord::STATUS_PRESENT,
         'source' => AttendanceRecord::SOURCE_MANUAL,
         'note' => 'Tepat waktu',
@@ -98,7 +98,7 @@ it('records a valid dynamic QR scan only for a student in the session class', fu
     ]);
     $session = AttendanceSession::query()->create([
         'teaching_assignment_id' => $assignment->id,
-        'attendance_date' => today()->toDateString(),
+        'date' => today()->toDateString(),
         'opened_at' => now(),
         'closes_at' => now()->addHour(),
         'created_by' => $teacher->id,
@@ -110,7 +110,6 @@ it('records a valid dynamic QR scan only for a student in the session class', fu
 
     $this->assertDatabaseHas('attendance_records', [
         'student_id' => $student->id,
-        'teaching_assignment_id' => $assignment->id,
         'attendance_session_id' => $session->id,
         'status' => AttendanceRecord::STATUS_PRESENT,
         'source' => AttendanceRecord::SOURCE_QR,
@@ -136,7 +135,7 @@ it('rejects expired or tampered dynamic QR tokens', function () {
     ]);
     $session = AttendanceSession::query()->create([
         'teaching_assignment_id' => $assignment->id,
-        'attendance_date' => today()->toDateString(),
+        'date' => today()->toDateString(),
         'opened_at' => now(),
         'closes_at' => now()->addHour(),
         'created_by' => $teacher->id,

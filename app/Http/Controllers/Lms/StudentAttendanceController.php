@@ -43,13 +43,12 @@ class StudentAttendanceController extends Controller
         $assignment = $session->teachingAssignment;
         $record = DB::transaction(fn (): AttendanceRecord => AttendanceRecord::query()->updateOrCreate(
             [
-                'teaching_assignment_id' => $assignment->id,
+                'attendance_session_id' => $session->id,
                 'student_id' => $student->id,
-                'attendance_date' => $session->attendance_date->toDateString(),
             ],
             [
-                'attendance_session_id' => $session->id,
                 'status' => AttendanceRecord::STATUS_PRESENT,
+                'recorded_at' => now(),
                 'source' => AttendanceRecord::SOURCE_QR,
                 'note' => null,
                 'recorded_by' => $student->user_id,
@@ -98,20 +97,51 @@ class StudentAttendanceController extends Controller
             ->groupBy('status')
             ->pluck('total', 'status');
         $totalRecords = (int) $totals->sum();
+        $statusMap = [
+            'present' => AttendanceRecord::STATUS_PRESENT,
+            'excused' => AttendanceRecord::STATUS_EXCUSED,
+            'sick' => AttendanceRecord::STATUS_SICK,
+            'absent' => AttendanceRecord::STATUS_ABSENT,
+        ];
         $query = (clone $baseQuery)
-            ->with('teachingAssignment.teacher:id,name')
-            ->when($validated['status'] ?? null, fn ($builder, string $status) => $builder->where('status', $status))
-            ->when($assignmentId, fn ($builder) => $builder->where('teaching_assignment_id', $assignmentId))
-            ->orderByDesc('attendance_date')
-            ->orderByDesc('updated_at');
+            ->with('session.teachingAssignment.teacher:id,name')
+            ->when(
+                $validated['status'] ?? null,
+                fn ($builder, string $status) => $builder->where('status', $statusMap[$status]),
+            )
+            ->when(
+                $assignmentId,
+                fn ($builder) => $builder->whereHas(
+                    'session',
+                    fn ($sessionQuery) => $sessionQuery->where('teaching_assignment_id', $assignmentId),
+                ),
+            )
+            ->orderByDesc('recorded_at');
+
+        $attendance = $query->paginate(20)->withQueryString();
+        $attendance->through(fn (AttendanceRecord $record): array => [
+            'id' => $record->id,
+            'attendance_date' => $record->session->date->toDateString(),
+            'status' => array_search($record->status, $statusMap, true) ?: 'absent',
+            'source' => $record->source,
+            'note' => $record->note,
+            'updated_at' => $record->recorded_at->toIso8601String(),
+            'teaching_assignment' => [
+                'subject_name' => $record->session->teachingAssignment->subject_name,
+                'class_name' => $record->session->teachingAssignment->class_name,
+                'teacher' => $record->session->teachingAssignment->teacher === null
+                    ? null
+                    : ['name' => $record->session->teachingAssignment->teacher->name],
+            ],
+        ]);
 
         return Inertia::render('lms/attendance/history', [
             'statistics' => [
                 'total' => $totalRecords,
-                'present' => (int) ($totals['present'] ?? 0),
-                'excused' => (int) ($totals['excused'] ?? 0),
-                'sick' => (int) ($totals['sick'] ?? 0),
-                'absent' => (int) ($totals['absent'] ?? 0),
+                'present' => (int) ($totals[AttendanceRecord::STATUS_PRESENT] ?? 0),
+                'excused' => (int) ($totals[AttendanceRecord::STATUS_EXCUSED] ?? 0),
+                'sick' => (int) ($totals[AttendanceRecord::STATUS_SICK] ?? 0),
+                'absent' => (int) ($totals[AttendanceRecord::STATUS_ABSENT] ?? 0),
                 'qr' => (clone $baseQuery)->where('source', AttendanceRecord::SOURCE_QR)->count(),
             ],
             'filters' => [
@@ -122,7 +152,7 @@ class StudentAttendanceController extends Controller
                 'id' => $assignment->id,
                 'subjectName' => $assignment->subject_name,
             ]),
-            'attendance' => $query->paginate(20)->withQueryString(),
+            'attendance' => $attendance,
         ]);
     }
 
@@ -140,7 +170,7 @@ class StudentAttendanceController extends Controller
             return 'Kode QR tidak dikenali atau sudah kedaluwarsa. Minta guru menampilkan QR terbaru.';
         }
 
-        if (! $session->isOpen() || ! $session->attendance_date->isToday()) {
+        if (! $session->isOpen() || ! $session->date->isToday()) {
             return 'Sesi presensi ini sudah ditutup.';
         }
 

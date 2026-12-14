@@ -7,12 +7,12 @@ use App\Models\AttendanceRecord;
 use App\Models\AttendanceSession;
 use App\Models\Student;
 use App\Models\TeachingAssignment;
-use Carbon\CarbonImmutable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -33,15 +33,16 @@ class TeacherAttendanceController extends Controller
             ->orderBy('name')
             ->get(['id', 'nis', 'name']);
         $records = AttendanceRecord::query()
-            ->where('teaching_assignment_id', $assignment->id)
-            ->where('attendance_date', $date)
+            ->whereHas('session', fn ($query) => $query
+                ->where('teaching_assignment_id', $assignment->id)
+                ->whereDate('date', $date))
             ->whereIn('student_id', $students->modelKeys())
             ->get()
             ->keyBy('student_id');
         $session = $isToday
             ? AttendanceSession::query()
                 ->where('teaching_assignment_id', $assignment->id)
-                ->whereDate('attendance_date', $date)
+                ->whereDate('date', $date)
                 ->first()
             : null;
         $qrUrl = $session?->isOpen()
@@ -56,9 +57,7 @@ class TeacherAttendanceController extends Controller
             'isToday' => $isToday,
             'session' => $session === null ? null : [
                 'isOpen' => $session->isOpen(),
-                'closesAt' => $session->closes_at instanceof CarbonImmutable
-                    ? $session->closes_at->toIso8601String()
-                    : null,
+                'closesAt' => $session->closes_at->toIso8601String(),
                 'qrUrl' => $qrUrl,
             ],
             'students' => $students->map(fn (Student $student): array => [
@@ -66,8 +65,8 @@ class TeacherAttendanceController extends Controller
                 'nis' => $student->nis,
                 'name' => $student->name,
                 'status' => $records->get($student->id) instanceof AttendanceRecord
-                    ? $records->get($student->id)->status
-                    : AttendanceRecord::STATUS_ABSENT,
+                    ? $this->statusToUi($records->get($student->id)->status)
+                    : 'absent',
                 'source' => $records->get($student->id)?->source,
                 'note' => $records->get($student->id) instanceof AttendanceRecord
                     ? ($records->get($student->id)->note ?? '')
@@ -80,12 +79,17 @@ class TeacherAttendanceController extends Controller
     public function open(int $teachingAssignment): RedirectResponse
     {
         $assignment = $this->assignmentForCurrentTeacher($teachingAssignment);
-        $session = AttendanceSession::query()->firstOrNew([
-            'teaching_assignment_id' => $assignment->id,
-            'attendance_date' => today()->toDateString(),
-        ]);
+        $session = AttendanceSession::query()
+            ->where('teaching_assignment_id', $assignment->id)
+            ->whereDate('date', today()->toDateString())
+            ->first() ?? new AttendanceSession([
+                'teaching_assignment_id' => $assignment->id,
+                'date' => today()->toDateString(),
+            ]);
+        $session->token = (string) Str::uuid();
         $session->opened_at = now();
         $session->closes_at = now()->addHour();
+        $session->closed_at = null;
         $session->created_by = (int) Auth::guard('lms')->id();
         $session->save();
 
@@ -98,13 +102,11 @@ class TeacherAttendanceController extends Controller
         AttendanceSession::query()
             ->where(function ($query) use ($assignment): void {
                 $query->where('teaching_assignment_id', $assignment->id)
-                    ->whereDate('attendance_date', today()->toDateString())
-                    ->where(function ($sessionQuery): void {
-                        $sessionQuery->whereNull('closes_at')
-                            ->orWhere('closes_at', '>', now());
-                    });
+                    ->whereDate('date', today()->toDateString())
+                    ->whereNull('closed_at')
+                    ->where('closes_at', '>', now());
             })
-            ->update(['closes_at' => now()]);
+            ->update(['closed_at' => now()]);
 
         return back()->with('status', 'Sesi presensi ditutup.');
     }
@@ -114,7 +116,7 @@ class TeacherAttendanceController extends Controller
         $assignment = $this->assignmentForCurrentTeacher($teachingAssignment);
         $session = AttendanceSession::query()
             ->where('teaching_assignment_id', $assignment->id)
-            ->whereDate('attendance_date', today()->toDateString())
+            ->whereDate('date', today()->toDateString())
             ->first();
 
         if ($session === null || ! $session->isOpen()) {
@@ -135,7 +137,7 @@ class TeacherAttendanceController extends Controller
         $data = $request->validate([
             'date' => ['required', 'date_format:Y-m-d', 'before_or_equal:today'],
             'status' => ['required', 'array'],
-            'status.*' => ['required', Rule::in(AttendanceRecord::STATUSES)],
+            'status.*' => ['required', Rule::in(['present', 'excused', 'sick', 'absent'])],
             'notes' => ['sometimes', 'array'],
             'notes.*' => ['nullable', 'string', 'max:500'],
         ]);
@@ -148,15 +150,31 @@ class TeacherAttendanceController extends Controller
         $date = $data['date'];
 
         DB::transaction(function () use ($assignment, $data, $roster, $date): void {
+            $session = AttendanceSession::query()
+                ->where('teaching_assignment_id', $assignment->id)
+                ->whereDate('date', $date)
+                ->first();
+
+            if ($session === null) {
+                $session = AttendanceSession::query()->create([
+                    'teaching_assignment_id' => $assignment->id,
+                    'date' => $date,
+                    'opened_at' => now(),
+                    'closes_at' => now(),
+                    'closed_at' => now(),
+                    'created_by' => (int) Auth::guard('lms')->id(),
+                ]);
+            }
+
             foreach ($roster as $studentId) {
                 AttendanceRecord::query()->updateOrCreate(
                     [
-                        'teaching_assignment_id' => $assignment->id,
+                        'attendance_session_id' => $session->id,
                         'student_id' => $studentId,
-                        'attendance_date' => $date,
                     ],
                     [
-                        'status' => $data['status'][$studentId] ?? AttendanceRecord::STATUS_ABSENT,
+                        'status' => $this->statusFromUi($data['status'][$studentId] ?? 'absent'),
+                        'recorded_at' => now(),
                         'source' => AttendanceRecord::SOURCE_MANUAL,
                         'note' => $data['notes'][$studentId] ?? null,
                         'recorded_by' => Auth::guard('lms')->id(),
@@ -173,5 +191,25 @@ class TeacherAttendanceController extends Controller
         return TeachingAssignment::query()
             ->where('teacher_id', Auth::guard('lms')->id())
             ->findOrFail($id);
+    }
+
+    private function statusToUi(string $status): string
+    {
+        return match ($status) {
+            AttendanceRecord::STATUS_PRESENT => 'present',
+            AttendanceRecord::STATUS_EXCUSED => 'excused',
+            AttendanceRecord::STATUS_SICK => 'sick',
+            default => 'absent',
+        };
+    }
+
+    private function statusFromUi(string $status): string
+    {
+        return match ($status) {
+            'present' => AttendanceRecord::STATUS_PRESENT,
+            'excused' => AttendanceRecord::STATUS_EXCUSED,
+            'sick' => AttendanceRecord::STATUS_SICK,
+            default => AttendanceRecord::STATUS_ABSENT,
+        };
     }
 }

@@ -3,38 +3,47 @@
 namespace App\Models;
 
 use Carbon\CarbonImmutable;
+use Database\Factories\AttendanceSessionFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
 /**
- * @property CarbonImmutable $attendance_date
+ * @property CarbonImmutable $date
  * @property CarbonImmutable $opened_at
- * @property CarbonImmutable|null $closes_at
- * @property int $created_by
+ * @property CarbonImmutable $closes_at
+ * @property CarbonImmutable|null $closed_at
+ * @property string|null $token
+ * @property int|null $created_by
  */
 class AttendanceSession extends Model
 {
+    /** @use HasFactory<AttendanceSessionFactory> */
+    use HasFactory;
+
     public const TOKEN_TTL_SECONDS = 30;
 
     public const TOKEN_GRACE_SLOTS = 4;
 
     protected $fillable = [
         'teaching_assignment_id',
-        'token',
-        'attendance_date',
+        'date',
         'opened_at',
         'closes_at',
+        'closed_at',
+        'token',
         'created_by',
     ];
 
     protected function casts(): array
     {
         return [
-            'attendance_date' => 'date',
+            'date' => 'date',
             'opened_at' => 'datetime',
             'closes_at' => 'datetime',
+            'closed_at' => 'datetime',
         ];
     }
 
@@ -65,7 +74,7 @@ class AttendanceSession extends Model
 
     public function isOpen(): bool
     {
-        return $this->closes_at === null || $this->closes_at->isFuture();
+        return $this->closed_at === null && $this->closes_at->isFuture();
     }
 
     public function dynamicToken(?int $slot = null): string
