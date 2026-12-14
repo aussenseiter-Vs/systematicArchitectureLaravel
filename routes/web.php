@@ -7,10 +7,33 @@ use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\TeacherController;
 use App\Http\Controllers\Admin\TeachingModuleController;
 use App\Http\Controllers\Admin\UserAccessController;
+use App\Http\Controllers\Lms\DashboardController as LmsDashboardController;
+use App\Http\Controllers\Lms\LearningTaskController;
+use App\Http\Controllers\Lms\LoginController as LmsLoginController;
+use App\Http\Controllers\Lms\TeacherGradeController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
+
+Route::middleware('module.access:lms,guru')->group(function (): void {
+    Route::get('/lms/guru/kelas/{assignment}/tugas', [LearningTaskController::class, 'teacherIndex'])->name('lms.guru.tugas.index');
+    Route::post('/lms/guru/kelas/{assignment}/tugas', [LearningTaskController::class, 'store'])->name('lms.guru.tugas.store');
+    Route::get('/lms/guru/tugas/{task}', [LearningTaskController::class, 'teacherShow'])->name('lms.guru.tugas.show');
+    Route::put('/lms/guru/tugas/{task}', [LearningTaskController::class, 'update'])->name('lms.guru.tugas.update');
+    Route::delete('/lms/guru/tugas/{task}', [LearningTaskController::class, 'destroy'])->name('lms.guru.tugas.destroy');
+    Route::put('/lms/guru/submissions/{submission}/grade', [LearningTaskController::class, 'grade'])->name('lms.guru.tugas.grade');
+});
+Route::middleware('module.access:lms,siswa')->group(function (): void {
+    Route::get('/lms/siswa/kelas/{assignment}/tugas', [LearningTaskController::class, 'studentIndex'])->name('lms.siswa.tugas.index');
+    Route::get('/lms/siswa/tugas/{task}', [LearningTaskController::class, 'studentShow'])->name('lms.siswa.tugas.show');
+    Route::post('/lms/siswa/tugas/{task}/groups', [LearningTaskController::class, 'createGroup'])->name('lms.siswa.tugas.groups');
+    Route::post('/lms/siswa/tugas/{task}/submit', [LearningTaskController::class, 'submit'])->name('lms.siswa.tugas.submit');
+});
+Route::middleware('module.access:lms,guru,siswa')->group(function (): void {
+    Route::get('/lms/tasks/{task}/file', [LearningTaskController::class, 'taskFile'])->name('lms.tasks.file');
+    Route::get('/lms/submissions/{submission}/file', [LearningTaskController::class, 'submissionFile'])->name('lms.submissions.file');
+});
 
 Route::inertia('/pkl', 'modules/entry', [
     'module' => [
@@ -35,6 +58,17 @@ Route::inertia('/lms', 'modules/entry', [
         'description' => 'Portal pembelajaran untuk guru dan siswa.',
     ],
 ])->name('lms.entry');
+Route::get('/lms/login', [LmsLoginController::class, 'create'])->name('lms.login');
+Route::post('/lms/login', [LmsLoginController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('lms.login.store');
+Route::middleware('module.access:lms')
+    ->prefix('lms')
+    ->name('lms.')
+    ->group(function (): void {
+        Route::get('/dashboard', LmsDashboardController::class)->name('dashboard');
+        Route::post('/logout', [LmsLoginController::class, 'destroy'])->name('logout');
+    });
 
 foreach (['pkl', 'spmb', 'lms'] as $module) {
     Route::prefix($module)
@@ -58,6 +92,20 @@ foreach (['pkl', 'spmb', 'lms'] as $module) {
                 ->name('profile.avatar.delete');
         });
 }
+
+Route::prefix('lms/teacher')
+    ->name('lms.teacher.')
+    ->middleware('module.access:lms,guru')
+    ->group(function (): void {
+        Route::get('/grades', [TeacherGradeController::class, 'index'])->name('grades.index');
+        Route::get('/grades/{teachingAssignment}', [TeacherGradeController::class, 'show'])->name('grades.show');
+        Route::put('/grades/{teachingAssignment}/weights', [TeacherGradeController::class, 'updateWeights'])->name('grades.weights');
+        Route::put('/grades/{teachingAssignment}', [TeacherGradeController::class, 'updateGrades'])->name('grades.update');
+        Route::get('/grades/{teachingAssignment}/export', [TeacherGradeController::class, 'export'])->name('grades.export');
+        Route::post('/grades/{teachingAssignment}/lesson-plans', [TeacherGradeController::class, 'storeModule'])->name('lesson-plans.store');
+        Route::get('/lesson-plans/{module}/download', [TeacherGradeController::class, 'downloadModule'])->name('lesson-plans.download');
+        Route::delete('/lesson-plans/{module}', [TeacherGradeController::class, 'destroyModule'])->name('lesson-plans.destroy');
+    });
 
 Route::middleware('super-admin')
     ->prefix('admin')

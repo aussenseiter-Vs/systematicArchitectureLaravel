@@ -1,11 +1,14 @@
 # Keputusan lintas codebase
 
+- [Arsip modul ajar bersama untuk guru dan admin](./013-arsip-modul-ajar-bersama.md)
+
 Simpan satu keputusan per file bernama `NNN-judul-singkat.md` (contoh: `001-batas-inertia-dan-api.md`). Folder ini untuk keputusan yang memengaruhi seluruh proyek, batas antara frontend dan backend, atau kontrak bersama. Keputusan yang hanya menyentuh satu sisi masuk [frontend/decisions](../frontend/decisions/README.md) atau [backend/decisions](../backend/decisions/README.md).
 
 ## Indeks
 
 - [ADR-G001 — Laravel untuk backend dan React untuk frontend](./001-laravel-dan-react.md) — Diterima.
 - [ADR-G002 — Landing page dan pintu masuk modul](./002-landing-page-dan-pintu-masuk-modul.md) — Diterima.
+- [ADR-G026 — Tugas kelompok, jawaban, dan penilaian revisi](./026-tugas-kelompok-dan-penilaian.md) — Diterima.
 
 ## Format keputusan
 

@@ -43,8 +43,8 @@ export default function TeachingModules({
                                 Arsip modul ajar
                             </h1>
                             <p className="mt-2 text-slate-600 dark:text-slate-400">
-                                Dokumen administratif guru, hanya tersedia bagi
-                                super admin.
+                                Arsip privat yang diunggah guru. Monitoring ini
+                                hanya tersedia bagi super admin.
                             </p>
                         </div>
                     </header>
@@ -54,19 +54,38 @@ export default function TeachingModules({
                         method="get"
                         className="flex flex-wrap gap-3 rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-900"
                     >
-                        <input
-                            className="min-w-0 flex-1 rounded-lg border p-3 dark:border-slate-700 dark:bg-slate-950"
-                            name="q"
-                            defaultValue={filters.q}
-                            placeholder="Cari judul atau nama guru"
-                            aria-label="Cari judul atau nama guru"
-                        />
-                        <button
-                            className="rounded-lg bg-slate-800 px-4 font-semibold text-white"
-                            type="submit"
-                        >
-                            Cari
-                        </button>
+                        {({ errors, processing }) => (
+                            <>
+                                <input
+                                    className="min-w-0 flex-1 rounded-lg border p-3 dark:border-slate-700 dark:bg-slate-950"
+                                    name="q"
+                                    defaultValue={filters.q}
+                                    placeholder="Cari judul atau nama guru"
+                                    aria-label="Cari judul atau nama guru"
+                                    maxLength={100}
+                                    aria-invalid={Boolean(errors.q)}
+                                    aria-describedby={
+                                        errors.q ? 'search-error' : undefined
+                                    }
+                                />
+                                <button
+                                    className="rounded-lg bg-slate-800 px-4 font-semibold text-white disabled:opacity-50"
+                                    type="submit"
+                                    disabled={processing}
+                                >
+                                    {processing ? 'Memuat…' : 'Cari'}
+                                </button>
+                                {errors.q && (
+                                    <p
+                                        id="search-error"
+                                        role="alert"
+                                        className="w-full text-sm text-red-700 dark:text-red-300"
+                                    >
+                                        {errors.q}
+                                    </p>
+                                )}
+                            </>
+                        )}
                     </Form>
 
                     <section className="overflow-hidden rounded-2xl bg-white shadow-sm dark:bg-slate-900">
