@@ -1,5 +1,7 @@
 # Keputusan lintas codebase
 
+- [Integrasi navigasi kelas, materi, dan tugas LMS](./023-integrasi-navigasi-kelas-lms.md)
+
 Simpan satu keputusan per file bernama `NNN-judul-singkat.md` (contoh: `001-batas-inertia-dan-api.md`). Folder ini untuk keputusan yang memengaruhi seluruh proyek, batas antara frontend dan backend, atau kontrak bersama. Keputusan yang hanya menyentuh satu sisi masuk [frontend/decisions](../frontend/decisions/README.md) atau [backend/decisions](../backend/decisions/README.md).
 
 ## Indeks

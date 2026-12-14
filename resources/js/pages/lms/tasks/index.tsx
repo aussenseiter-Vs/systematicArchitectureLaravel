@@ -1,10 +1,15 @@
 import { Head, Link } from '@inertiajs/react';
-import { home } from '@/routes';
 import lms from '@/routes/lms';
 import TaskForm, { type Task } from './task-form';
 
 type Props = {
-    assignment: { id: number; class_name: string; subject_name: string };
+    assignment: {
+        id: number;
+        class_name: string;
+        subject_name: string;
+        academic_year: string;
+        semester: string;
+    };
     isTeacher: boolean;
     tasks: {
         data: Task[];
@@ -24,9 +29,25 @@ export default function Tasks({ assignment, isTeacher, tasks }: Props) {
                     <header>
                         <Link
                             className="text-sm text-blue-700 underline dark:text-blue-300"
-                            href={home()}
+                            href={
+                                isTeacher
+                                    ? lms.guru.kelas.index({
+                                          query: {
+                                              academic_year:
+                                                  assignment.academic_year,
+                                              semester: assignment.semester,
+                                          },
+                                      })
+                                    : lms.siswa.kelas.index({
+                                          query: {
+                                              academic_year:
+                                                  assignment.academic_year,
+                                              semester: assignment.semester,
+                                          },
+                                      })
+                            }
                         >
-                            Portal utama
+                            Daftar kelas
                         </Link>
                         <h1 className="mt-3 text-3xl font-bold">
                             Tugas {assignment.subject_name}

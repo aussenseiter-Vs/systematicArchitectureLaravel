@@ -174,10 +174,39 @@ export default function Classes({
                                         {assignment.studentCount} siswa aktif
                                     </p>
                                 )}
-                                <p className="mt-5 border-t border-slate-200 pt-4 text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
-                                    Materi, tugas, nilai, dan presensi tersedia
-                                    setelah migrasi fitur terkait selesai.
-                                </p>
+                                <nav
+                                    aria-label={`Pembelajaran ${assignment.subjectName} ${assignment.className}`}
+                                    className="mt-5 flex flex-wrap gap-4 border-t border-slate-200 pt-4 text-sm text-blue-700 dark:border-slate-700 dark:text-blue-300"
+                                >
+                                    <Link
+                                        className="underline"
+                                        href={
+                                            isTeacher
+                                                ? lms.guru.materi.index(
+                                                      assignment.id,
+                                                  )
+                                                : lms.siswa.materi.index(
+                                                      assignment.id,
+                                                  )
+                                        }
+                                    >
+                                        Materi
+                                    </Link>
+                                    <Link
+                                        className="underline"
+                                        href={
+                                            isTeacher
+                                                ? lms.guru.tugas.index(
+                                                      assignment.id,
+                                                  )
+                                                : lms.siswa.tugas.index(
+                                                      assignment.id,
+                                                  )
+                                        }
+                                    >
+                                        Tugas
+                                    </Link>
+                                </nav>
                             </article>
                         ))}
                         {assignments.data.length === 0 && (

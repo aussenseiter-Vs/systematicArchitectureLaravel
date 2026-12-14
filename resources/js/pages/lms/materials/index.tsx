@@ -48,6 +48,28 @@ export default function Materials({
                             aria-label="Navigasi LMS"
                             className="flex gap-4 text-sm text-blue-700 dark:text-blue-300"
                         >
+                            <Link
+                                className="underline"
+                                href={
+                                    isTeacher
+                                        ? lms.guru.kelas.index({
+                                              query: {
+                                                  academic_year:
+                                                      assignment.academic_year,
+                                                  semester: assignment.semester,
+                                              },
+                                          })
+                                        : lms.siswa.kelas.index({
+                                              query: {
+                                                  academic_year:
+                                                      assignment.academic_year,
+                                                  semester: assignment.semester,
+                                              },
+                                          })
+                                }
+                            >
+                                Daftar kelas
+                            </Link>
                             <Link className="underline" href={home()}>
                                 Portal utama
                             </Link>

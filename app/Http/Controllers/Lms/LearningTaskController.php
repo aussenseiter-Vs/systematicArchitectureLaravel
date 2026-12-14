@@ -51,7 +51,7 @@ class LearningTaskController extends Controller
             ->through(fn (LearningTask $task): array => $this->taskData($task));
 
         return Inertia::render('lms/tasks/index', [
-            'assignment' => $assignment->only(['id', 'subject_name', 'class_name']),
+            'assignment' => $assignment->only(['id', 'subject_name', 'class_name', 'academic_year', 'semester']),
             'tasks' => $tasks, 'isTeacher' => $teacher,
             'auth' => ['user' => $this->user()->only(['id', 'name', 'email'])],
         ]);
