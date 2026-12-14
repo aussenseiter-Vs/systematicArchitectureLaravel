@@ -18,6 +18,11 @@ const navigation = [
         current: false,
     },
     { label: 'Jadwal', href: admin.schedules.index.url(), current: false },
+    {
+        label: 'Arsip modul ajar',
+        href: admin.teachingModules.index.url(),
+        current: false,
+    },
     { label: 'Pengguna', href: '#pengguna', current: false },
     { label: 'Modul', href: '#modul', current: false },
 ];

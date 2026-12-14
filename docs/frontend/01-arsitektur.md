@@ -8,7 +8,7 @@ Halaman profil bersama berada di `resources/js/pages/profile/edit.tsx` dan mener
 
 Tugas LMS berada di `resources/js/pages/lms/tasks/`: daftar kelas dipaginasi, halaman detail menampilkan instruksi serta pengumpulan yang telah dibatasi server, dan form bersama mengatur tugas/waktu buka-tutup. Guru dapat mengubah/menghapus tugas dan menilai revisi jawaban; siswa membentuk kelompok, mengirim teks/tautan/berkas, serta membaca jawaban/nilai sendiri atau kelompoknya. Hanya ketua mendapat form kirim kelompok. Form memakai Wayfinder, label input, loading/error/upload progress, konfirmasi penghapusan, dan method spoofing untuk perubahan multipart. Deskripsi/jawaban disajikan sebagai teks; tautan eksternal HTTP/HTTPS memakai `noopener noreferrer`, unduhan privat memakai `a`, bukan visit Inertia. Tautan daftar berasal dari route tugas sendiri, tanpa menyalin halaman kelas/login di PR lain.
 
-Dashboard super admin ada di `resources/js/pages/admin/dashboard.tsx`. Halaman ini hanya dapat diakses melalui route `admin.dashboard` yang dilindungi middleware `super-admin`; data statistiknya berasal dari props server, bukan query dari klien.
+Dashboard super admin ada di `resources/js/pages/admin/dashboard.tsx`. Halaman ini hanya dapat diakses melalui route `admin.dashboard` yang dilindungi middleware `super-admin`; data statistiknya berasal dari props server, bukan query dari klien. Navigasi dashboard mengarah ke arsip modul ajar admin.
 
 Portal LMS menggunakan `resources/js/pages/lms/login.tsx` untuk masuk dengan email atau NIS siswa dan halaman `resources/js/pages/lms/dashboard/{admin,teacher,student}.tsx` untuk menyajikan ringkasan tiap role. Dashboard guru menyediakan tautan Wayfinder langsung ke rekap nilai. Navigasi profil dan logout juga menggunakan route Wayfinder.
 
@@ -16,6 +16,7 @@ Pengelolaan siswa ada di `resources/js/pages/admin/students/index.tsx`. Halaman 
 
 Pengelolaan guru ada di `resources/js/pages/admin/teachers/index.tsx`, dengan form akun, penugasan mengajar, dan wali kelas. Data dan otorisasi tetap ditentukan server; komponen hanya menyajikan props dan mengirim form melalui route Wayfinder.
 
+Arsip modul ajar super admin ada di `resources/js/pages/admin/teaching-modules/index.tsx`. Halaman menampilkan guru, mapel, kelas, tanggal unggah, pencarian, pagination, dan tautan unduhan yang melewati route backend terproteksi.
 Halaman `resources/js/pages/lms/teacher/grades/` menampilkan penugasan mengajar guru, konfigurasi bobot, rekap nilai berbobot (termasuk hasil submission kelompok untuk setiap anggota), ekspor Excel, serta pengelolaan arsip modul ajar privat. Data kelas, nilai akhir, dan otorisasi ditentukan server; klien memakai props Inertia dan URL Wayfinder.
 
 Kenaikan kelas menggunakan halaman `resources/js/pages/admin/grade-promotions/index.tsx` untuk mengunduh template CSV dan mengunggah berkas, lalu `preview.tsx` untuk meninjau perubahan sebelum konfirmasi. Keduanya memakai route Wayfinder dan menampilkan empty/error states.
