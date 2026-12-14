@@ -2,11 +2,16 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Database\Factories\PklMemorandumFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property Carbon|null $starts_on
+ * @property Carbon|null $ends_on
+ */
 class PklMemorandum extends Model
 {
     /** @use HasFactory<PklMemorandumFactory> */

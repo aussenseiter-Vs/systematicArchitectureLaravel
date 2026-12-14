@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\PklMemorandum;
 use App\Models\PklPartner;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
@@ -25,7 +24,7 @@ class PublicPartnerController extends Controller
         $search = $validated['q'] ?? '';
         $status = $validated['status'] ?? '';
         $today = now()->toDateString();
-        $filterMemoranda = function (Builder|Relation $query) use ($status, $today): Builder|Relation {
+        $filterMemoranda = function ($query) use ($status, $today) {
             if ($status === 'aktif') {
                 $query->where(fn (Builder $query) => $query->whereNull('ends_on')->orWhereDate('ends_on', '>=', $today));
             } elseif ($status === 'berakhir') {
@@ -36,8 +35,7 @@ class PublicPartnerController extends Controller
         };
 
         $partners = PklPartner::query()
-            ->whereHas('memoranda', $filterMemoranda)
-            ->with(['memoranda' => fn (Relation $query) => $filterMemoranda($query)->orderByDesc('starts_on')->orderByDesc('id')])
+            ->withWhereHas('memoranda', fn ($query) => $filterMemoranda($query)->orderByDesc('starts_on')->orderByDesc('id'))
             ->when($search !== '', fn (Builder $query) => $query->where(
                 fn (Builder $query) => $query
                     ->where('name', 'like', '%'.$search.'%')
