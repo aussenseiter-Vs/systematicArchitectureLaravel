@@ -10,7 +10,7 @@ Tugas LMS berada di `resources/js/pages/lms/tasks/`: daftar kelas dipaginasi, ha
 
 Dashboard super admin ada di `resources/js/pages/admin/dashboard.tsx`. Halaman ini hanya dapat diakses melalui route `admin.dashboard` yang dilindungi middleware `super-admin`; data statistiknya berasal dari props server, bukan query dari klien.
 
-Portal LMS menggunakan `resources/js/pages/lms/login.tsx` untuk masuk dengan email atau NIS siswa dan halaman `resources/js/pages/lms/dashboard/{admin,teacher,student}.tsx` untuk menyajikan ringkasan tiap role. Dashboard guru menyediakan tautan Wayfinder langsung ke rekap nilai. Navigasi profil dan logout juga menggunakan route Wayfinder.
+Portal LMS menggunakan `resources/js/pages/lms/login.tsx` untuk masuk dengan email atau NIS siswa dan halaman `resources/js/pages/lms/dashboard/{admin,teacher,student}.tsx` untuk menyajikan ringkasan tiap role. Dashboard guru menyediakan tautan Wayfinder langsung ke rekap nilai; profil dan logout juga memakai Wayfinder. Alur tugas tersedia pada route kelas di atas; tautan kartu kelas diintegrasikan terpisah pada PR #57. Riwayat #50 dan #56 telah digabung ke #55 dengan normal merge, bukan hanya retarget PR. Urutan merge adalah #50 → #56 → #55, kemudian reader arsip #41; jangan menutup tiket sebelum dependensi dan review selesai.
 
 Pengelolaan siswa ada di `resources/js/pages/admin/students/index.tsx`. Halaman ini menggunakan props pagination Inertia, fungsi route Wayfinder untuk CRUD, reset sandi, unduh template, dan impor CSV; keadaan kosong ditampilkan saat belum ada siswa.
 
