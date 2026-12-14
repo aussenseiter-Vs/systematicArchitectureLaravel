@@ -16,4 +16,6 @@ Status: Diterapkan pada branch integrasi `integration/lms-class-navigation-gpt-1
 
 Jalankan `npm run test:frontend` setelah generasi Wayfinder (`php artisan wayfinder:generate --with-form`); pemeriksaan ini juga termasuk `composer ci:check`. Tetap jalankan suite PHP, lint, TypeScript, PHPStan, dan build.
 
+Test komponen memakai `vite.test.config.ts`, bukan plugin server Laravel, font, atau generasi aset. Konfigurasi terpisah mencegah pemeriksaan HMR Laravel menolak startup test saat `CI=true`, tanpa melewati proteksi lingkungan server.
+
 PR integrasi menargetkan branch #56 dan juga memuat #46/#51 sebagai merge parents. Review/merge ketiga PR sumber lebih dahulu; setelah semuanya masuk `develop`, retarget PR integrasi ke `develop` untuk diff navigasi saja. Jangan squash/cherry-pick seluruh PR integrasi sebelum dependensi selesai karena akan menduplikasi fitur sumber. Tiket sumber tetap Review sampai pemilik menyetujui/merge; PR integrasi tidak menutup tiket secara otomatis.
