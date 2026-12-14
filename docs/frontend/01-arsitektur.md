@@ -8,6 +8,8 @@ Halaman profil bersama berada di `resources/js/pages/profile/edit.tsx` dan mener
 
 Dashboard super admin ada di `resources/js/pages/admin/dashboard.tsx`. Halaman ini hanya dapat diakses melalui route `admin.dashboard` yang dilindungi middleware `super-admin`; data statistiknya berasal dari props server, bukan query dari klien.
 
+Portal LMS menggunakan `resources/js/pages/lms/login.tsx` untuk masuk dengan email atau NIS siswa dan halaman `resources/js/pages/lms/dashboard/{admin,teacher,student}.tsx` untuk menyajikan ringkasan tiap role. Navigasi profil dan logout menggunakan route Wayfinder; tabel tugas, presensi, dan nilai tidak ditampilkan karena fitur/data tersebut belum tersedia di aplikasi ini.
+
 Pengelolaan siswa ada di `resources/js/pages/admin/students/index.tsx`. Halaman ini menggunakan props pagination Inertia, fungsi route Wayfinder untuk CRUD, reset sandi, unduh template, dan impor CSV; keadaan kosong ditampilkan saat belum ada siswa.
 
 Pengelolaan guru ada di `resources/js/pages/admin/teachers/index.tsx`, dengan form akun, penugasan mengajar, dan wali kelas. Data dan otorisasi tetap ditentukan server; komponen hanya menyajikan props dan mengirim form melalui route Wayfinder.

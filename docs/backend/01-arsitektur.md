@@ -6,6 +6,8 @@
 
 Route `admin.dashboard` menampilkan dashboard super admin melalui `Admin\DashboardController` dan middleware `super-admin`, dengan statistik ringkas yang dibagikan sebagai props Inertia. Pengelolaan akun dan role modul tersedia melalui route `admin.users.*`.
 
+Route publik `lms.login` menyediakan autentikasi email untuk staf dan email/NIS untuk siswa melalui guard sesi `lms`; akun aktif tetap harus memiliki akses modul LMS. Route `lms.dashboard` dilindungi `module.access:lms` dan menyajikan ringkasan berbeda untuk admin, guru, dan siswa berdasarkan role aktif. Data dashboard hanya memakai tabel yang sudah tersedia (siswa, penugasan mengajar, dan jadwal); halaman profil dan logout tetap memakai guard LMS.
+
 Route `admin.users.*` menyediakan daftar, pembuatan akun, dan sinkronisasi role modul melalui `Admin\UserAccessController`. Semua route dilindungi middleware `super-admin`; perubahan role mencatat admin pada pivot dan menjaga agar super admin aktif terakhir tidak dapat dicabut.
 
 Route `admin.students.*` menyediakan CRUD data siswa, impor CSV berbasis template, unduhan template, dan reset sandi akun siswa. Setiap siswa memiliki akun `users` dengan role `siswa` pada modul LMS; seluruh operasi dibatasi middleware super admin dan request tervalidasi.
