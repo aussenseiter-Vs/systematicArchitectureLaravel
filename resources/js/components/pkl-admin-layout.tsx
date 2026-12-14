@@ -51,6 +51,12 @@ export default function PklAdminLayout({
                             >
                                 Tempat PKL &amp; MoU
                             </Link>
+                            <Link
+                                className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:border-blue-500 dark:border-slate-700 dark:bg-slate-900"
+                                href={pkl.admin.placements.index.url()}
+                            >
+                                Penempatan
+                            </Link>
                         </nav>
                     </header>
                     {children}

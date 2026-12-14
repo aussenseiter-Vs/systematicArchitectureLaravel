@@ -7,6 +7,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property int|null $maximum_capacity
+ * @property int $active_placements_count
+ */
 class PklWorkplace extends Model
 {
     /** @use HasFactory<PklWorkplaceFactory> */
@@ -18,5 +22,11 @@ class PklWorkplace extends Model
     public function memorandums(): HasMany
     {
         return $this->hasMany(PklMemorandum::class);
+    }
+
+    /** @return HasMany<PklPlacement, $this> */
+    public function placements(): HasMany
+    {
+        return $this->hasMany(PklPlacement::class);
     }
 }
